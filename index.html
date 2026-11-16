@@ -315,6 +315,73 @@ code{background:rgba(0,0,0,.3);padding:1px 6px;border-radius:6px;font-size:.92em
 .letterBody{background:#fff8ec;color:#3a2250;padding:20px 22px;border-radius:14px;line-height:1.6;font-size:16px;box-shadow:inset 0 0 0 2px #f3d9a6,0 10px 30px rgba(0,0,0,.35);font-family:Georgia,'Times New Roman',serif;max-height:55vh;overflow:auto}
 .letterEntry{border-left:4px solid #ff9ab8;background:rgba(255,154,184,.07)}
 .calm .zzz b,.calm .stars b{opacity:1}
+
+/* ===== Quiz Arena ===== */
+.arena{max-width:760px;margin:0 auto}
+.pill.gold{background:rgba(247,199,104,.28);box-shadow:0 0 14px rgba(247,199,104,.35)}
+.examCard.weekly{border:2px solid var(--gold);box-shadow:0 0 24px rgba(247,199,104,.25);margin-bottom:16px}
+.bossGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.bossBtn{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 10px;border-radius:18px;background:var(--card);border:2px solid color-mix(in srgb,var(--bc) 45%,transparent);color:inherit;min-height:150px;cursor:pointer;font:inherit}
+.bossBtn:hover,.bossBtn:focus-visible{box-shadow:0 0 18px color-mix(in srgb,var(--bc) 45%,transparent)}
+.bossFace{position:relative;display:inline-block;font-size:46px;line-height:1;filter:drop-shadow(0 0 12px var(--bc))}
+.bossFace i{position:absolute;right:-14px;bottom:-4px;font-size:.5em;font-style:normal}
+.bossFace.big{font-size:84px;animation:hover 3s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-6px)}}
+.fight{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--bc) 40%,transparent)}
+.fighter{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;min-width:0}
+.fighter .buddy.arenaB img,.teachTop .buddy.arenaB img{width:96px}
+.vs{font-weight:900;font-size:22px;color:var(--gold);opacity:.8}
+.hp{width:100%;max-width:170px;height:12px;border-radius:999px;background:rgba(0,0,0,.35);overflow:hidden}
+.hp>i{display:block;height:100%;background:linear-gradient(90deg,#ff5d8f,#ff8a2b);transition:width .6s ease}
+.hp.me>i{background:linear-gradient(90deg,var(--green),#9df5c8)}
+.taunt{grid-column:1/-1;margin:6px 0 0;font-style:italic;color:#e9dcff}
+.combo{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800}
+.cbar{display:flex;gap:4px}.cbar i{width:26px;height:10px;border-radius:6px;background:rgba(255,255,255,.12)}
+.cbar i.on{background:linear-gradient(90deg,var(--gold),var(--orange));box-shadow:0 0 10px rgba(255,150,40,.7)}
+.dmg{position:absolute;top:10px;right:10%;font-size:26px;font-weight:900;color:#ffd36b;text-shadow:0 2px 8px #000;animation:dmgUp 1.1s ease-out forwards}
+.dmg.me{color:#ffb3c7;font-size:20px}
+@keyframes dmgUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+.fx-boss .boss .bossFace{animation:bossHit .5s ease}
+@keyframes bossHit{20%{transform:translateX(-8px) rotate(-8deg);filter:brightness(2) drop-shadow(0 0 16px #fff)}50%{transform:translateX(8px) rotate(6deg)}80%{transform:translateX(-4px)}}
+.fx-me .me .buddy{animation:ouch .45s ease}
+@keyframes ouch{30%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
+.bossFace.poof{animation:poof 1.4s ease-in forwards}
+@keyframes poof{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-10deg);filter:brightness(2.2) drop-shadow(0 0 24px #fff)}100%{transform:scale(.2) rotate(200deg);opacity:0}}
+.qcard{margin-top:14px}
+.qq{font-size:20px;font-weight:800;line-height:1.35;margin:12px 0 14px}
+.qscen{margin-top:12px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.qscen p{margin:6px 0 0;font-size:16.5px}
+.qopts{display:grid;gap:10px}
+.qbtn{min-height:58px;padding:12px 16px;border-radius:16px;background:var(--card2);border:2px solid rgba(255,255,255,.12);color:inherit;font:inherit;font-size:17px;font-weight:700;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
+.qbtn:hover:not(:disabled){border-color:var(--gold)}
+.qbtn.good{border-color:var(--green);background:rgba(111,227,165,.16)}
+.qbtn.bad{border-color:#ff8fa8;background:rgba(255,93,143,.13)}
+.qbtn.dim{opacity:.55}
+.qbtn:disabled{cursor:default}
+.qbtn.ord .num{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);font-weight:900}
+.qbtn.ord.picked .num{background:var(--gold);color:#2a1840}
+.qsort{display:grid;gap:12px;margin-bottom:12px}
+.qsrow{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.18);border:2px solid transparent}
+.qsrow.good{border-color:var(--green)}.qsrow.bad{border-color:#ff8fa8}
+.qsrow b{display:block;font-size:16.5px;margin-bottom:8px}
+.qcats{display:flex;flex-wrap:wrap;gap:8px}
+.qcats .chip{min-height:46px;font-size:15px}
+.qcats .chip.right{border-color:var(--green)}
+.qwhy{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:16.5px;line-height:1.45}
+.qwhy.good{background:rgba(111,227,165,.14);border:1px solid rgba(111,227,165,.45)}
+.qwhy.soft{background:rgba(157,123,255,.15);border:1px solid rgba(157,123,255,.45)}
+.qcorrect{margin-top:10px}
+.arena>.btn.big{margin-top:14px}
+.teachTop .bubble,.result .bubble:not(.center){position:relative;top:auto;right:auto;max-width:none}
+.teachTop .bubble:after{display:none}
+.examBar .clock{font-variant-numeric:tabular-nums;font-size:22px;font-weight:900;color:var(--gold)}
+.examBar .clock.low{color:#ff8fa8}
+.topicBars{display:grid;gap:8px}
+.tb{display:grid;grid-template-columns:minmax(150px,1.3fr) 2fr auto;gap:10px;align-items:center;font-size:14.5px}
+.result .bossFace.big{font-size:96px;margin:6px 0 4px}
+@media (max-width:480px){.fight{grid-template-columns:1fr 1fr}.vs{display:none}.qq{font-size:18.5px}.bossGrid{grid-template-columns:1fr 1fr}.bossBtn{min-height:140px}.tb{grid-template-columns:1fr auto}.tb .bar{grid-column:1/-1;grid-row:2}}
+body.calm .bossFace.big,body.calm .dmg{animation:none}
+@media (prefers-reduced-motion:reduce){.bossFace.big,.dmg,.fx-boss .boss .bossFace,.fx-me .me .buddy{animation:none}.bossFace.poof{animation:none;opacity:.25}}
 </style>
 </head>
 <body>
@@ -327,6 +394,7 @@ code{background:rgba(0,0,0,.3);padding:1px 6px;border-radius:6px;font-size:.92em
   <button class="nav" data-go="focus"><span class="ic">⏱️</span>Focus</button>
   <button class="nav" data-go="map"><span class="ic">🗺️</span>Quest Map</button>
   <button class="nav" data-go="cards"><span class="ic">🃏</span>Flashcards</button>
+  <button class="nav" data-go="arena"><span class="ic">⚔️</span>Quiz Arena</button>
   <button class="nav" data-go="scam"><span class="ic">🕵️‍♀️</span>Scam Shield</button>
   <button class="nav" data-go="journal"><span class="ic">📓</span>Journal</button>
   <button class="nav" data-go="progress"><span class="ic">✨</span>Progress</button>
@@ -720,6 +788,210 @@ const ACCESSORIES=[
  {id:'headset',name:'Focus Headset',e:'🎧',slot:'ears',how:'Finish TryHackMe SOC Level 1 (or pass Security+)',ok:()=>msDone('j_blue')||msDone('s_pass')}
 ];
 
+/* ===== Quiz Arena question bank =====
+   M = multiple choice · C = real-life scenario (multiple choice with a story) · S = "which one is it?" sorting · O = order the steps.
+   For M/C the FIRST option is the correct one (options are shuffled on screen). For O the steps are written in the correct order.
+   c = the related starter flashcard (term in CARDS); without one, a missed question creates its own card. */
+const QTOPICS={
+ cia:{n:'CIA & core security',e:'🔺'},net:{n:'Networking basics',e:'🌐'},hw:{n:'A+ / TESDA CSS hardware',e:'🖥️'},
+ sec:{n:'Security+ foundations',e:'🛡️'},ph:{n:'PH scams (Cat & Mouse)',e:'🇵🇭'},term:{n:'Terminal commands',e:'⌨️'},java:{n:'Java & OOP',e:'☕'}};
+const QBANK=(()=>{const L=[];
+const M=(tp,q,o,why,c)=>L.push({t:'mc',tp,q,o,why,c});
+const C=(tp,s,q,o,why,c)=>L.push({t:'scen',tp,s,q,o,why,c});
+const S=(tp,q,cats,items,why,c)=>L.push({t:'sort',tp,q,cats,items,why,c});
+const O=(tp,q,steps,why,c)=>L.push({t:'order',tp,q,o:steps,why,c});
+/* ---------- CIA & core security (starter flashcard topics) ---------- */
+M('cia','Ransomware locks your files so you can\'t open them. Which CIA goal is hit most directly?',['Availability','Confidentiality','Integrity','Authorization'],'You can\'t use your own data when you need it: that\'s availability.','Availability');
+M('cia','A hacker secretly reads your private chats but changes nothing. Which CIA goal was broken?',['Confidentiality','Integrity','Availability','Non-repudiation'],'Someone saw data they weren\'t allowed to see: confidentiality.','Confidentiality');
+M('cia','Someone changes a payment from ₱500 to ₱5,000 before it is sent. Which CIA goal was broken?',['Integrity','Confidentiality','Availability','Authentication'],'The data was changed without permission: integrity.','Integrity');
+S('cia','Which CIA goal does each control protect?',['Confidentiality','Integrity','Availability'],[['Encrypting a laptop\'s drive',0],['Checking a file\'s SHA-256 hash',1],['Keeping backups and a spare server',2]],'Encryption hides data, hashes prove it wasn\'t changed, backups keep it usable.','CIA triad');
+S('cia','Sort each one into the CIA triad.',['Confidentiality','Integrity','Availability'],[['Only HR can open salary files',0],['A digital signature on a contract',1],['DDoS protection for a website',2]],'Access control = who can read, signatures = not changed, DDoS defense = stays online.','CIA triad');
+M('cia','You log in with your password plus a code from an app. What is that step called?',['Authentication','Authorization','Accounting','Encryption'],'Authentication = proving who you are.','Authentication');
+M('cia','After logging in, you can view the payroll sheet but not edit it. That limit is…',['Authorization','Authentication','Hashing','Availability'],'Authorization = what you are allowed to do after you log in.','Authorization');
+S('cia','Which MFA factor type is each one?',['Something you know','Something you have','Something you are'],[['Your password',0],['Authenticator app on your phone',1],['Your fingerprint',2]],'Real MFA mixes two or more DIFFERENT factor types.','MFA');
+M('cia','Which one is real multi-factor authentication?',['Password + code from an authenticator app','Password + security question','Two different passwords','PIN + your birthday'],'Password (know) + phone app (have) are two different factor types. The others are all "something you know".','MFA');
+M('cia','"Least privilege" means…',['Give people only the access they need for their job','Give admins access to everything','Lock every account after one wrong try','Share one account to save licenses'],'Less access = less damage if an account is stolen.','Least privilege');
+M('cia','Risk is best described as…',['How likely a threat uses a weakness × how bad the impact is','The number of viruses on a PC','Any software that has bugs','The cost of an antivirus license'],'Risk = likelihood × impact.','Risk');
+S('cia','Vulnerability, threat or exploit?',['Vulnerability','Threat','Exploit'],[['An unpatched bug in Windows',0],['A criminal group that wants your data',1],['Code that uses the bug to break in',2]],'Weakness = vulnerability, who might attack = threat, the tool that uses the weakness = exploit.','Vulnerability');
+M('cia','A "zero-day" is…',['A flaw with no patch available yet','A bug fixed on day zero','A virus that deletes itself after one day','A new password you must change daily'],'Zero-day = the vendor has had zero days to fix it.','Zero-day');
+M('cia','Which statement about hashing is TRUE?',['It is one-way: you can\'t turn the hash back into the data','It needs a key to decrypt','It makes files smaller like ZIP','It hides data so only the owner can read it'],'Hashing makes a fixed fingerprint. It is not encryption and can\'t be reversed.','Hashing');
+M('cia','In symmetric encryption like AES…',['The same key encrypts and decrypts','A public key encrypts and a private key decrypts','No key is used','Data can never be decrypted'],'Symmetric = one shared secret key. Fast, used for bulk data.','Symmetric encryption');
+M('cia','You want to send Ava a secret message with asymmetric encryption. You encrypt it with…',['Ava\'s public key','Ava\'s private key','Your own private key','A hash'],'Anyone can use the public key to lock it; only Ava\'s private key can unlock it.','Asymmetric encryption');
+M('cia','Which is an Indicator of Compromise (IOC)?',['A known malicious IP address in your firewall logs','A strong password policy','A new laptop','A security training video'],'IOCs are evidence that an attack happened, like bad IPs, domains or file hashes.','IOC');
+O('cia','Put the NIST incident response phases in order.',['Preparation','Detection & Analysis','Containment, Eradication & Recovery','Post-Incident Activity'],'Get ready, spot it, stop & fix it, then learn from it.','Incident response');
+M('cia','What does a SOC do?',['Monitors, detects and responds to threats, often 24/7','Builds the company website','Sells antivirus licenses','Fixes printers only'],'Security Operations Center = the team watching for attacks. Your goal job!','SOC');
+M('cia','A SIEM like Splunk or Microsoft Sentinel mainly…',['Collects and correlates logs and raises alerts','Blocks every email','Encrypts hard drives','Replaces the firewall'],'SIEM = log collector + correlation + alerts for the SOC.','SIEM');
+M('cia','IDS vs IPS: which one can BLOCK suspicious traffic by itself?',['IPS','IDS','Both only send emails','Neither'],'IDS detects and alerts. IPS = intrusion PREVENTION: it can also block.','IDS vs IPS');
+M('cia','Which control mainly protects availability?',['Backups and redundancy','Encryption','Hashing','Strong passwords'],'Availability = systems and data are there when you need them.','Availability');
+/* ---------- Networking basics ---------- */
+M('net','What does DNS do?',['Turns names like example.com into IP addresses','Gives devices an IP address','Encrypts web traffic','Blocks malware'],'DNS = the internet\'s phone book.','DNS');
+M('net','What does DHCP do?',['Automatically gives devices an IP, mask, gateway and DNS','Translates names to IPs','Encrypts Wi-Fi','Checks file integrity'],'DHCP hands out network settings so you don\'t type them by hand.','DHCP');
+O('net','Put the TCP three-way handshake in order.',['SYN','SYN-ACK','ACK'],'Client says SYN, server answers SYN-ACK, client confirms ACK.','TCP');
+M('net','Which protocol is connectionless and fast, used for DNS queries, video calls and games?',['UDP','TCP','FTP','SSH'],'UDP sends without a handshake or delivery guarantee. Speed over reliability.','UDP');
+S('net','Match each port to its service.',['SSH','HTTPS','RDP'],[['Port 22',0],['Port 443',1],['Port 3389',2]],'22 SSH, 443 HTTPS, 3389 Remote Desktop.','Port');
+M('net','Port 53 is used by…',['DNS','HTTP','SSH','RDP'],'DNS uses port 53 (UDP mostly, TCP for big answers).','Port');
+M('net','Port 80 is used by…',['HTTP','HTTPS','DNS','SMTP'],'80 = plain HTTP. 443 = HTTPS.','Port');
+O('net','Order these OSI layers from the bottom (Layer 1) up.',['Physical','Data Link','Network','Transport'],'Please Do Not Throw (Sausage Pizza Away): Physical, Data Link, Network, Transport…','OSI model');
+M('net','Which device forwards packets between different networks using IP addresses?',['Router','Switch','Hub','Repeater'],'Routers work at Layer 3 with IP addresses.','Router');
+M('net','Which device connects devices inside one LAN using MAC addresses?',['Switch','Router','Modem','Firewall'],'Switches work at Layer 2 with MAC addresses.','Switch');
+S('net','Which OSI layer does each one belong to?',['Layer 2','Layer 3','Layer 4'],[['Switch using MAC addresses',0],['Router using IP addresses',1],['TCP and UDP port numbers',2]],'Data Link = MAC, Network = IP, Transport = ports.','OSI model');
+M('net','How many bits long is an IPv4 address?',['32','48','64','128'],'IPv4 = 32 bits, like 192.168.1.10.','IP address');
+M('net','How many bits long is an IPv6 address?',['128','32','48','64'],'IPv6 = 128 bits, so there are far more addresses.','IP address');
+M('net','How many bits long is a MAC address?',['48','32','64','128'],'MAC = 48 bits, written like AA:BB:CC:11:22:33.','MAC address');
+M('net','Which one is a PRIVATE IPv4 address (used inside a home network)?',['192.168.1.10','8.8.8.8','1.1.1.1','142.250.1.1'],'Private ranges: 10.x.x.x, 172.16–31.x.x and 192.168.x.x.','IP address');
+C('net','A pisonet PC shows the IP address 169.254.12.7 and has no internet.','What does that usually mean?',['It couldn\'t get an address from the DHCP server','It has a public IP address','The DNS server is fast','The PC has a virus for sure'],'169.254.x.x is APIPA: Windows gave itself an address because DHCP didn\'t answer. Check the cable and router.','DHCP');
+M('net','A /24 network has which subnet mask?',['255.255.255.0','255.255.0.0','255.0.0.0','255.255.255.255'],'/24 = 24 bits of 1s = 255.255.255.0.');
+M('net','Which command checks if another computer is reachable?',['ping','ls','chmod','pwd'],'ping sends small echo requests and waits for replies.');
+M('net','HTTPS keeps web traffic private using…',['TLS encryption','Hashing only','A firewall','DHCP'],'HTTPS = HTTP + TLS, so others on the network can\'t easily read or change it.','HTTPS');
+M('net','What does a VPN do?',['Creates an encrypted tunnel for your traffic','Makes you completely anonymous and unhackable','Speeds up every website','Replaces antivirus'],'A VPN encrypts traffic across an untrusted network. It is not magic invisibility.','VPN');
+M('net','What does a firewall do?',['Allows or blocks traffic based on rules','Stores backups','Gives out IP addresses','Cools the server room'],'Firewall = rule-based gatekeeper for network traffic.','Firewall');
+M('net','What is the "default gateway"?',['The router address your PC uses to reach other networks','The DNS server\'s name','Your MAC address','The fastest website'],'Traffic for outside your local network goes to the default gateway (usually the router).');
+/* ---------- A+ / TESDA CSS hardware ---------- */
+M('hw','Which part holds the data the CPU is working on and loses it when the power goes off?',['RAM','SSD','Hard disk drive','ROM chip'],'RAM is fast, temporary (volatile) memory.');
+M('hw','Which one is NON-volatile storage (keeps data with no power)?',['SSD','RAM','CPU cache','Registers'],'SSDs and hard drives keep data when switched off.');
+M('hw','Before opening a PC case, you should first…',['Shut down, unplug, and ground yourself with an ESD strap','Spray water to cool it','Remove the CPU','Keep it running to watch the fans'],'Unplugging prevents shocks; the ESD strap protects parts from static.');
+O('hw','Order the steps to install a RAM stick.',['Shut down and unplug the PC','Ground yourself with an ESD wrist strap','Open the slot clips','Line up the notch and press until the clips lock'],'Safety first, then align the notch so the module only goes in one way.');
+M('hw','Which connector is used on an Ethernet network cable?',['RJ-45','RJ-11','HDMI','VGA'],'RJ-45 = 8-pin network connector. RJ-11 is for phone lines.');
+M('hw','Which connector is used for a telephone or DSL line?',['RJ-11','RJ-45','USB-C','DisplayPort'],'RJ-11 is the smaller phone-line connector.');
+M('hw','T568B wiring: what color goes on pin 1?',['White-orange','White-green','Blue','Brown'],'T568B: white-orange, orange, white-green, blue, white-blue, green, white-brown, brown.');
+O('hw','T568B: order the first four wires (pin 1 → pin 4).',['White-orange','Orange','White-green','Blue'],'Then white-blue, green, white-brown, brown for pins 5–8.');
+M('hw','A crossover cable was traditionally used to connect…',['Two similar devices, like PC to PC','A PC to a switch','A printer to a USB port','A monitor to a GPU'],'Straight-through links unlike devices (PC↔switch). Many modern ports auto-detect (Auto-MDIX).');
+M('hw','What is POST?',['The power-on self-test the computer runs at startup','A type of RAM','A Linux command','A network cable'],'POST checks basic hardware before the operating system loads. Beeps can signal problems.');
+M('hw','Which firmware replaced legacy BIOS and supports Secure Boot?',['UEFI','POST','DHCP','NTFS'],'UEFI is modern firmware with Secure Boot and support for large drives (GPT).');
+M('hw','Which tool checks if a power supply is giving the right voltages?',['A PSU tester or multimeter','A crimping tool','A loopback plug','A cable stripper'],'PSU tester or multimeter measures the outputs safely.');
+M('hw','Thermal paste goes between…',['The CPU and its heat sink','The RAM and the slot','The SSD and the case','The fan and the power supply'],'It fills tiny gaps so heat moves from the CPU into the cooler.');
+C('hw','You just added a new RAM stick. Now the PC beeps and won\'t boot.','What should you check first?',['That the RAM is fully seated and compatible','Reinstall Windows','Replace the monitor','Buy a new keyboard'],'Start with the last change you made: reseat the RAM and check it matches the board.');
+M('hw','Which drive interface is fastest for modern SSDs?',['NVMe over PCIe','SATA II','IDE / PATA','USB 2.0'],'NVMe uses PCIe lanes and is much faster than SATA.');
+M('hw','RAID 1 means…',['Mirroring: the same data on two drives','Striping with no protection','One giant drive with no copy','Cloud backup'],'RAID 1 keeps a full copy, so one drive can fail safely. Still keep backups!');
+M('hw','Which RAID level is fast but has NO protection if one drive fails?',['RAID 0','RAID 1','RAID 5','RAID 10'],'RAID 0 = striping only. Lose one drive, lose everything.');
+M('hw','Which Windows tool creates and formats partitions?',['Disk Management','Task Manager','Notepad','Paint'],'Disk Management (diskmgmt.msc) manages drives and partitions.');
+M('hw','Which file system is used for a modern Windows system drive?',['NTFS','FAT16','ext4','HFS'],'Windows installs on NTFS. ext4 is common on Linux.');
+O('hw','Order the CompTIA troubleshooting steps.',['Identify the problem','Establish a theory of probable cause','Test the theory','Make a plan and fix it','Verify it works','Document what you did'],'Identify, theorize, test, fix, verify, document.');
+S('hw','Input, output or storage?',['Input','Output','Storage'],[['Keyboard',0],['Printer',1],['SSD',2]],'Input goes in, output comes out, storage keeps it.');
+C('hw','Brownouts keep switching off the computers at your barangay\'s internet café.','What device helps the most?',['A UPS (battery backup)','A bigger monitor','A faster mouse','More RAM'],'A UPS keeps PCs running for a few minutes so you can save and shut down safely.');
+/* ---------- Security+ foundations ---------- */
+M('sec','Malware that pretends to be a useful app is a…',['Trojan','Worm','Rootkit','Adware'],'Like the Trojan horse: it looks like a gift.','Trojan');
+M('sec','Malware that copies itself across a network with no one clicking anything is a…',['Worm','Trojan','Keylogger','Phishing email'],'Worms spread by themselves.','Worm');
+M('sec','The best way to recover from ransomware without paying is…',['Restore from offline, tested backups','Pay quickly for a discount','Turn the monitor off','Rename the files'],'Backups kept offline can\'t be encrypted by the attacker.','Ransomware');
+S('sec','Which malware is it?',['Ransomware','Trojan','Keylogger'],[['Encrypts files and demands payment',0],['Looks like a free game',1],['Secretly records what you type',2]],'Ransom = pay to unlock, Trojan = disguise, keylogger = records keystrokes.','Malware');
+C('sec','Your tita\'s laptop shows: "Your files are encrypted. Pay 0.1 BTC in 24 hours."','What is the best first move?',['Disconnect it from Wi-Fi and the network, don\'t pay, and get help','Pay right away','Restart it 10 times','Post the screen on Facebook'],'Disconnecting stops it spreading. Paying doesn\'t guarantee your files back. Then restore from a clean backup.','Ransomware');
+M('sec','Phishing aimed at ONE specific person, using details about them, is called…',['Spear phishing','Whaling','Vishing','Spam'],'Spear = aimed at a specific target.','Phishing');
+M('sec','Phishing that targets a CEO or other top executive is called…',['Whaling','Smishing','Tailgating','Pharming'],'Whaling = going after the "big fish".','Phishing');
+S('sec','Which kind of phishing is it?',['Phishing','Smishing','Vishing'],[['Fake bank email',0],['Fake parcel text message',1],['Fake bank phone call',2]],'Email, SMS, voice.','Smishing');
+M('sec','Credential stuffing is when attackers…',['Try passwords leaked from one site on many other sites','Guess every possible password','Stuff malware into USB drives','Steal your SIM'],'It only works if you reuse passwords. One password per site stops it.');
+M('sec','Which is the strongest password choice?',['A long passphrase of random words','P@ssw0rd!','Your birthday plus your name','Password123'],'Length beats complexity. P@ssw0rd! is on every attacker\'s list.');
+S('sec','Which control category is each one?',['Physical','Technical','Managerial'],[['A fence and a door lock',0],['A firewall rule',1],['A written acceptable-use policy',2]],'Physical = touch it, technical = the system enforces it, managerial = policies and plans.');
+S('sec','What does each control do?',['Preventive','Detective','Corrective'],[['A locked door',0],['Log review that finds a break-in',1],['Restoring from a backup',2]],'Prevent it, detect it, fix it.');
+M('sec','You download a tool and compare its SHA-256 hash to the one on the official site. You are checking…',['Integrity','Availability','Authorization','Speed'],'Same hash = the file wasn\'t changed.','Hashing');
+M('sec','A digital signature proves…',['Who signed it and that it wasn\'t changed','That the file is free of all viruses','That the file is small','That the network is fast'],'Signatures give integrity, authentication and non-repudiation.','Asymmetric encryption');
+M('sec','Non-repudiation means…',['The sender can\'t deny they sent it','Anyone can edit the message','The message disappears after reading','The data is always available'],'Digital signatures and logs give proof of who did what.');
+M('sec','"Defense in depth" means…',['Using several layers of security','Buying the most expensive firewall','Hiding the server underground','Only using strong passwords'],'If one layer fails, the next one still protects you.');
+M('sec','"Zero trust" means…',['Never trust by default: verify every user and device every time','Trust everyone inside the office','Turn off all security','Only trust zero-day patches'],'Being on the company network is not enough to be trusted.');
+M('sec','A DDoS attack mainly targets…',['Availability','Confidentiality','Integrity','Non-repudiation'],'A flood of traffic from many machines knocks the service offline.');
+M('sec','What is the best defense against SQL injection?',['Parameterized queries (prepared statements)','Longer passwords','A bigger server','Turning off HTTPS'],'Parameterized queries treat user input as data, never as database commands.');
+M('sec','An attacker secretly relays traffic between you and the Wi-Fi router. This is…',['An on-path (man-in-the-middle) attack','A worm','A DDoS','Tailgating'],'On-path attackers sit in the middle to read or change traffic.');
+M('sec','Why is patching important?',['Updates fix known security holes','Updates only change colors','Patches slow down attackers\' internet','It isn\'t, old versions are safer'],'Attackers love unpatched systems. Turn on automatic updates.');
+M('sec','Which type of MFA is phishing-resistant?',['Passkeys / FIDO2 security keys','SMS codes','Security questions','Email links'],'There\'s nothing to type into a fake page, so a phishing site can\'t steal it.');
+M('sec','Which 2-step method is the weakest, but still much better than none?',['Text-message (SMS) codes','Authenticator app','Passkey','Hardware security key'],'SMS codes can be stolen by SIM swap or OTP relay scams. Still: any MFA beats no MFA.');
+M('sec','Someone follows an employee through a locked door without badging in. This is…',['Tailgating','Phishing','Whaling','Spoofing'],'Physical social engineering. Politely don\'t hold the door.','Social engineering');
+M('sec','"Your account will be locked in 5 minutes!" uses which social engineering trick?',['Urgency','Authority','Scarcity of products','Familiarity'],'Rushing you stops you from thinking. Pause.','Social engineering');
+/* ---------- PH scams: Cat & Mouse workshop ---------- */
+M('ph','What are the 3 signs of a scam from the Cat & Mouse workshop?',['Rush · Secret · Money or code','Typos · Emojis · Caps lock','Long · Short · Funny','Night · Weekend · Holiday'],'See even ONE sign? Stop. Hang up. Open the official app yourself.');
+S('ph','Which scam sign is it?',['Rush','Secret','Money or code'],[['"Your account will be locked in 5 minutes."',0],['"Don\'t tell anyone, not even the bank branch."',1],['"Read me the 6-digit code we texted you."',2]],'Rush, Secret, Money or code. Even one sign = stop.');
+C('ph','A code arrives on your phone. Then a caller from "GCash" says: "Please read me the code to verify your account."','What do you do?',['Hang up. Never read a code to anyone','Read it, he is from GCash','Read only the first 3 digits','Send it by text instead'],'They triggered that code. It confirms THEIR login or transfer.','OTP');
+M('ph','What does GCash say it will NEVER do?',['Send you links via SMS/email or ask for your MPIN/OTP','Send app updates through the app store','Show your balance in the app','Let you lock your account'],'"GCash will NEVER send you links via SMS/email or ask for your MPIN/OTP."','OTP');
+M('ph','Who really owns this SAMPLE link? samplebank.com.ph.secure-login.co/verify',['secure-login.co','samplebank.com.ph','verify','com.ph'],'Read the name right before the first single "/", from the right. The real owner is secure-login.co.');
+M('ph','Which SAMPLE link is the real bank name?',['www.samplebank.com.ph/help','samp1ebank.com.ph/login','samplebank.com.ph.secure-login.co','samplebank-ph.verify-now.com'],'samp1ebank uses the number 1 instead of L. The others end in someone else\'s domain.');
+M('ph','How do you read a link to find its real owner?',['Read the name before the first single "/", from the right','Read the first word on the left','Look for "https" only','Count the dots'],'The part right before the first single slash, read from the right, is the real owner. Best rule: don\'t tap links in texts at all.');
+C('ph','An online job pays you to like videos. Now they say: "Deposit ₱2,000 to unlock your earnings."','What do you do?',['Stop. Never pay to get paid','Deposit, then you get paid','Deposit only ₱500','Ask a friend to deposit for you'],'Easy-money jobs that ask for a deposit are scams. Never pay to get paid.');
+C('ph','A friend of a friend messages: "Pahiram lang ng GCash mo, may bayad." He wants to receive money through your account.','What do you do?',['Refuse. Renting your account can make you a money mule','Agree, it\'s easy money','Lend it just once','Give him your MPIN instead'],'Under AFASA, letting scam money flow through your account makes you a money mule. Never rent, sell or lend your account.');
+M('ph','The Anti-Financial Account Scamming Act (AFASA) is…',['Republic Act 12010','Republic Act 10173','Republic Act 10175','Executive Order 58'],'AFASA = RA 12010, signed 20 July 2024. RA 10173 is the Data Privacy Act.');
+M('ph','What is the CICC anti-scam hotline?',['1326','911','8888','117'],'Call 1326 (toll-free, 24/7) or email report@cicc.gov.ph.');
+M('ph','Lock It Down checklist: what should you secure FIRST?',['Your email\'s 2-step verification','Your Facebook profile photo','Your phone wallpaper','Your game account'],'"Forgot password" for most other accounts goes to your email. Lock the master key first.');
+O('ph','You got scammed. Order the first-hour steps.',['Call your bank or e-wallet to lock the account','Secure your email (new password + 2-step)','Change any password you reused','Report to 1326 / CICC'],'Fast bank call first: they can hold disputed money for up to 30 days.');
+C('ph','Your phone suddenly has no signal for no reason. Then you can\'t receive your bank\'s OTPs.','What could be happening?',['A SIM swap. Call your telco and bank from another phone','A normal weather problem, ignore it','Your phone needs a new case','Your Wi-Fi password expired'],'In a SIM swap the scammer moves your number to their SIM and receives your OTPs.');
+C('ph','Your "cousin" calls in a panic asking for ₱20,000 right now. The voice sounds just like him.','What is the safest move?',['Hang up and call back on his number you know, or ask the family safe word','Send the money fast','Send half first','Ask him to text his OTP'],'AI can copy a voice from a few seconds of audio. Pause, hang up, call back.');
+M('ph','How much audio can AI need to imitate a voice?',['Just a few seconds','At least 10 hours','A full year of calls','It is impossible'],'Research showed about 3 seconds can be enough. Videos posted online are a source.');
+C('ph','A rider brings a cash-on-delivery parcel you never ordered.','What do you do?',['Refuse it','Pay, it might be a gift','Pay and open it later','Give your OTP to the rider'],'Fake COD parcels are on the CICC "12 Scams of Christmas" list. Didn\'t order it? Refuse it.');
+M('ph','"Double your money in 7 days, no risk!" What is the right reaction?',['It\'s a red flag: no investment is risk-free. Check the SEC licence','Invest a little to test','Invest if a friend did','Trust it if the page has many likes'],'Guaranteed returns are a classic investment scam. Check the Securities and Exchange Commission.');
+C('ph','Someone you met online 3 weeks ago, sweet every morning, now says: "Let me help you earn. Invest with me in crypto."','What do you do?',['Never send money to someone you\'ve only met online','Invest a small amount','Send your ID so they can open an account','Borrow money to invest'],'Love scams are often the entry point to investment fraud.');
+M('ph','The BSP advice for online banking on the go is…',['Avoid public computers and free Wi-Fi; use mobile data','Use any free Wi-Fi with a strong signal','Use an internet café PC','Bank only through text links'],'Fake hotspots and fake login pages are the bigger risk. Mobile data is safer.');
+M('ph','What did the workshop say about "juice jacking" (hacking through public USB chargers)?',['Officials warned about it, but there are no confirmed real-world cases','It happens in every mall daily','It only affects iPhones','It steals your SIM'],'Simple precaution: your own charger in a wall socket. Then relax.');
+M('ph','A text has perfect grammar and no typos. Is that proof it\'s real?',['No. AI now writes scam messages without mistakes','Yes, scammers always make typos','Yes, if it uses your name','Only if it has a link'],'Check the 3 signs, not the spelling.');
+M('ph','Where should you report a scam text?',['1326 or report@cicc.gov.ph, not on social media','Reply STOP to the scammer','Post it on Facebook first','Nowhere, just delete it'],'Screenshot it, report to 1326, then block and delete.');
+M('ph','Which MPIN is the best choice?',['Random digits that aren\'t your birthday','1234','1111','Your birthday, like 0814'],'Scammers try birthdays and easy patterns first.');
+M('ph','Are security questions ("first pet\'s name") a real second factor?',['No. The answers are often on your Facebook','Yes, the best one','Yes, if you have 3 of them','Only on Sundays'],'They\'re still "something you know", and easy to find out.');
+M('ph','Checking a breach on haveibeenpwned.com, what should you type?',['Only your email, never a password, on the site you typed yourself','Your email and password','Your OTP','Your bank card number'],'Type the address yourself (look-alike sites exist) and enter only your email.');
+M('ph','A scam text appears in the SAME thread as real texts from your bank. Is it real?',['Not necessarily. Scam texts can land in the same thread','Yes, always','Yes, if it has a link','Only if it says "urgent"'],'Never act through the message. Open the official app yourself.');
+M('ph','You lost money to a scam. Who do you contact FIRST?',['Your bank or e-wallet, fast, through the official hotline or app','The scammer, to ask nicely','A Facebook group','Nobody, it\'s too late'],'Under AFASA they can hold disputed funds for up to 30 days. Then report to 1326.');
+M('ph','The workshop\'s passphrase recipe is…',['Six random words (five at the very least)','Your name plus 123','A famous song lyric','One long dictionary word'],'Random words. Not a lyric, verse, quote, name or birthday.');
+/* ---------- Terminal commands ---------- */
+M('term','Which command shows the folder you are in right now?',['pwd','ls','cd','whoami'],'pwd = print working directory.');
+M('term','Which command lists the files in a folder?',['ls','cat','pwd','mkdir'],'ls = list.');
+M('term','What does cd .. do?',['Goes up one folder','Deletes the folder','Lists hidden files','Goes to the root folder'],'.. means the parent folder.');
+M('term','Which command prints a file\'s contents on the screen?',['cat notes.txt','ls notes.txt','cd notes.txt','mkdir notes.txt'],'cat shows (concatenates) file contents.');
+M('term','What does grep "error" log.txt do?',['Shows the lines in log.txt that contain "error"','Deletes the errors','Creates log.txt','Counts the files'],'grep searches text for a pattern.');
+M('term','Which command makes a new folder?',['mkdir','touch','rm','cp'],'mkdir = make directory. touch makes an empty file.');
+M('term','Which command deletes a file (no recycle bin!)?',['rm','mv','cp','cat'],'rm removes for good. Double-check before you press Enter.');
+M('term','Which command copies a file?',['cp','mv','rm','ls'],'cp = copy. mv moves or renames.');
+M('term','How do you rename notes.txt to old.txt?',['mv notes.txt old.txt','cp notes.txt','rm notes.txt old.txt','cd notes.txt old.txt'],'mv moves a file, and moving to a new name renames it.');
+M('term','What does sudo do?',['Runs a command with superuser (root) rights','Shows the date','Undoes the last command','Logs you out'],'sudo = "superuser do". Use it carefully.','sudo');
+M('term','What does chmod +x script.sh do?',['Makes the script executable','Deletes the script','Hides the script','Copies the script'],'chmod changes permissions; +x adds execute.','chmod');
+M('term','What does ls -la show?',['All files, including hidden ones, with details','Only folders','Only large files','The last command'],'-l = long details, -a = all, including hidden.');
+M('term','On Linux, hidden files start with…',['A dot (.)','An underscore (_)','A dollar sign ($)','A star (*)'],'Like .bashrc. Use ls -a to see them.');
+M('term','Which command opens the manual for ls?',['man ls','help me ls','ls --manual-page','info-ls'],'man = manual. Press q to quit.');
+M('term','Which command shows your current username?',['whoami','pwd','id -x','username'],'whoami prints the user you are logged in as.');
+M('term','What does the pipe | do, as in cat log.txt | grep fail?',['Sends the output of one command into the next','Saves to a file','Deletes the output','Runs the commands at the same time on two PCs'],'Pipes chain small tools together.');
+M('term','echo hi > notes.txt …',['Overwrites notes.txt with "hi"','Adds "hi" to the end of notes.txt','Deletes notes.txt','Prints notes.txt'],'> overwrites. >> appends to the end.');
+O('term','Order the commands: make a lab folder, go into it, create a file, then list it.',['mkdir lab','cd lab','touch notes.txt','ls'],'Make it, enter it, create inside it, look.');
+M('term','In the terminal, ~ means…',['Your home folder','The root folder /','The last file','A hidden file'],'cd ~ takes you home, like /home/ava.');
+M('term','chmod 755 file gives…',['Owner rwx, group r-x, others r-x','Everyone full control','Only owner read','Nobody any access'],'7 = rwx (4+2+1), 5 = r-x (4+1).','chmod');
+M('term','Which command searches for files by name?',['find . -name "*.txt"','grep -name','ls --search','cd *.txt'],'find walks folders. grep searches inside text.');
+M('term','Which Windows command shows your IP address?',['ipconfig','ifconfig.exe /mac','pwd','dir /ip'],'Windows: ipconfig. Linux: ip a (or the older ifconfig).','IP address');
+M('term','Which command shows the first 5 lines of a file?',['head -n 5 file.txt','tail -n 5 file.txt','cat -5 file.txt','top 5 file.txt'],'head = start of the file, tail = end.');
+M('term','OverTheWire Bandit: which command tells you a file\'s type (text, data, image)?',['file','type-of','cat -t','whatis-file'],'file ./* checks every file\'s type, handy in early Bandit levels.');
+S('term','What does each command do?',['Move around','Read a file','Search text'],[['cd /var/log',0],['cat notes.txt',1],['grep "fail" auth.log',2]],'cd moves, cat reads, grep searches.');
+/* ---------- Java & OOP ---------- */
+M('java','Which line correctly declares an int with the value 5?',['int age = 5;','integer age = 5','age int = 5;','int = age 5;'],'Type, name, =, value, semicolon.');
+M('java','Which variable name follows lowerCamelCase?',['firstName','FirstName','first_name_','FIRSTNAME'],'First word lowercase, then each new word capitalized.');
+M('java','Which one is NOT a valid Java variable name?',['2ndPlace','_count','$price','totalAmount'],'Names can\'t start with a digit. They may start with a letter, _ or $.');
+M('java','Which data type stores true or false?',['boolean','int','char','String'],'boolean has only two values: true and false.');
+M('java','Which data type stores a single character like \'A\'?',['char','String','boolean','byte'],'char uses single quotes. String uses double quotes.');
+M('java','What type is the literal 3.14 by default?',['double','float','int','long'],'Decimal literals are double. Add f (3.14f) for float.');
+M('java','Your deck warns: which type should never be used for precise values like currency?',['float','int','boolean','char'],'float is approximate. For money, Java devs use BigDecimal.');
+M('java','What is 10 % 3?',['1','3','0','3.33'],'% gives the remainder: 10 = 3×3 + 1.');
+M('java','With ints, what is 7 / 2?',['3','3.5','4','2'],'Integer division drops the decimal part.');
+M('java','With &&, if the first condition is false…',['Java doesn\'t check the second one','Java checks the second one anyway','It throws an error','The result is true'],'&& short-circuits. The bitwise & always checks both.');
+M('java','int x = 5; x += 3; What is x?',['8','53','3','15'],'x += 3 means x = x + 3.');
+M('java','int a = 5; int b = a++; What is b?',['5','6','4','0'],'a++ gives the old value first (5), then a becomes 6.');
+M('java','int age = 16; String s = (age >= 18) ? "adult" : "minor"; What is s?',['"minor"','"adult"','16','true'],'The ternary picks the value after : when the condition is false.');
+M('java','Relational operators like > and == return a…',['boolean','int','String','double'],'They answer true or false.');
+M('java','In OOP, a class is…',['A blueprint for creating objects','A single object','A variable type for numbers','A loop'],'Objects are built from the class blueprint.');
+S('java','Which OOP pillar is it?',['Encapsulation','Inheritance','Polymorphism'],[['Private fields with getters and setters',0],['class Dog extends Animal',1],['Same method name, different behavior when overridden',2]],'Hide data, reuse a parent, many forms. (The 4th pillar is abstraction.)');
+M('java','Encapsulation in Java means…',['Private fields, accessed through getters and setters','Making every field public','Copying code into many classes','Deleting unused classes'],'Wrap data and code together and protect the data.');
+M('java','A getter method is also called…',['An accessor','A mutator','A constructor','An operator'],'Getters read (access). Setters change (mutate).');
+M('java','A setter method is also called…',['A mutator','An accessor','A static block','A ternary'],'Setters change the value of a private field.');
+M('java','Which keyword makes a class inherit from another?',['extends','implements','super','inherits'],'class Cat extends Animal.');
+M('java','The super keyword is used to…',['Call the parent class\'s constructor or methods','Make a variable static','End a loop','Create a new object'],'super(...) calls the parent constructor.');
+M('java','Why can\'t a Java class extend two classes?',['Java doesn\'t allow multiple inheritance of classes','It is too slow','Only interfaces can have methods','It can, with a comma'],'Use interfaces to get multiple types.');
+M('java','A constructor…',['Has the same name as the class and runs when an object is created','Must return an int','Is called only when the program ends','Can\'t take parameters'],'Constructors set up a new object\'s fields. No return type.');
+M('java','A static variable…',['Has one copy shared by all objects of the class','Is different in every object','Lives only inside one method','Can\'t be changed'],'Memory for it is set up once, when the class loads.');
+M('java','A variable declared inside a method is a…',['Local variable','Instance variable','Static variable','Global variable'],'It exists only while the method runs.');
+O('java','Order the steps to run a Java program.',['Write Hello.java','Compile: javac Hello.java','Run: java Hello'],'javac makes Hello.class bytecode, then java runs it.');
+M('java','Two methods add(int,int) and add(double,double) in the same class is…',['Method overloading','Method overriding','Inheritance','Encapsulation'],'Same name, different parameters = overloading. Overriding is a child replacing a parent method.');
+M('java','How should you compare the text of two Strings?',['a.equals(b)','a == b','a = b','a.compare = b'],'== checks if they are the same object; .equals() checks the text.');
+M('java','What does System.out.println("Hi"); do?',['Prints Hi and moves to a new line','Prints Hi with no new line','Reads input','Saves Hi to a file'],'print stays on the line; println adds a new line.');
+L.forEach(q=>{let h=0x811c9dc5;const s=q.tp+'|'+(q.s||'')+q.q;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}q.id=q.tp+'-'+h.toString(36)});
+return L})();
+const QBOSSES=[
+ {id:'phantom',name:'Phishing Phantom',e:'👻',prop:'🎣',tps:['ph','sec'],line:'Click my link… it\'s totally your bank, promise!',color:'#9d7bff'},
+ {id:'goblin',name:'Password Goblin',e:'👺',prop:'🔑',tps:['cia','sec'],line:'Password123? Delicious. I\'ll guess it in a second!',color:'#ff8a5b'},
+ {id:'mimic',name:'Malware Mimic',e:'👾',prop:'📦',tps:['sec','cia'],line:'Free game download! Totally not a Trojan. Hehe.',color:'#6fe3a5'},
+ {id:'shade',name:'Social Engineer Shade',e:'🎭',prop:'📞',tps:['ph'],line:'Hello po, this is your bank. Just read me the code…',color:'#c58bff'},
+ {id:'troll',name:'Patchless Troll',e:'🧌',prop:'🩹',tps:['hw','net'],line:'Updates? Cables? I never fix anything!',color:'#8fd16a'},
+ {id:'specter',name:'Shell Specter',e:'🐚',prop:'💀',tps:['term'],line:'rm -rf your confidence! Do you even know pwd?',color:'#7fd3ff'},
+ {id:'ogre',name:'Null Pointer Ogre',e:'👹',prop:'☕',tps:['java'],line:'NullPointerException! Your objects fear me!',color:'#ffc06b'}];
+
 /* ===== Shield Quest SyncCore: pure, deterministic merge (no DOM, no network) =====
    Synced "doc" = progress data. Per-device data (settings, timer, animations state) is never synced.
    Rules: append-only logs union by id · per-item last-write-wins by timestamp · tombstones for deletes
@@ -727,7 +999,7 @@ const ACCESSORIES=[
 (function(root){
 'use strict';
 const SCHEMA=2;
-const SYNC_KEYS=['bantay','lastBackupAt','epoch','createdAt','profile','xpEvents','sessions','plan','tomb','milestones','badges','journal','cards','customCards','scamLog','cardRounds','bestStreak','days','shared'];
+const SYNC_KEYS=['bantay','lastBackupAt','epoch','createdAt','profile','xpEvents','sessions','plan','tomb','milestones','badges','journal','cards','customCards','scamLog','cardRounds','bestStreak','days','shared','arenaLog'];
 const num=x=>typeof x==='number'&&isFinite(x)?x:0;
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 function stable(v){if(Array.isArray(v))return '['+v.map(stable).join(',')+']';if(isObj(v))return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';return JSON.stringify(v===undefined?null:v)}
@@ -770,6 +1042,7 @@ function upgrade(s){
   if(!isObj(s.shared))s.shared={};
   if(s.meta&&s.meta.rescueWin)s.shared.rescueWin=1;
   s.lastBackupAt=num(s.lastBackupAt)||num(s.meta&&s.meta.lastExport); /* old saves: offline app's lastExport */
+  if(!Array.isArray(s.arenaLog))s.arenaLog=[]; /* Quiz Arena results (append-only, added in the Quiz Arena build) */
   if(!isObj(s.bantay))s.bantay={};if(!isObj(s.bantay.acc))s.bantay.acc={};
   s.epoch=num(s.epoch);s.bestStreak=num(s.bestStreak);s.cardRounds=num(s.cardRounds);
   if(!Array.isArray(s.scamLog)){
@@ -825,6 +1098,7 @@ function merge(a,b){
   out.sessions=mergeList(a.sessions,b.sessions,eA,eB,E,x=>num(x.ts),{});
   out.scamLog=mergeList(a.scamLog,b.scamLog,eA,eB,E,x=>num(x.ts),{});
   out.journal=mergeList(a.journal,b.journal,eA,eB,E,x=>num(x.ts),tomb);
+  out.arenaLog=mergeList(a.arenaLog,b.arenaLog,eA,eB,E,x=>num(x.ts),{});
   out.customCards=mergeList(a.customCards,b.customCards,eA,eB,E,x=>num(x.ts),tomb);
   // plan: per-item LWW (u = last edit time); default items have u=0
   out.plan=mergeList(a.plan,b.plan,eA,eB,E,x=>num(x.u),tomb).sort((x,y)=>(x.date<y.date?-1:x.date>y.date?1:(x.id<y.id?-1:1)));
@@ -1161,7 +1435,7 @@ function freshState(){return{
   app:'shield-quest',schemaVersion:SCHEMA,createdAt:new Date().toISOString(),
   profile:{name:'Ava',purpose:''},
   lastBackupAt:0,bantay:{acc:{}},xp:0,lastLevel:1,lastStage:0,bestStreak:0,epoch:0,
-  days:{},sessions:[],xpEvents:[],scamLog:[],tomb:{},shared:{},
+  days:{},sessions:[],xpEvents:[],scamLog:[],arenaLog:[],tomb:{},shared:{},
   plan:PLAN.map(p=>({...p})),
   milestones:{},badges:{},
   journal:[],
@@ -1187,7 +1461,7 @@ function migrate(o){
   s.mode=(src.mode==='online'&&BUILD==='web')?'online':'offline'; /* old saves → offline */
   s.online=Object.assign(freshState().online,isPlain(src.online)?{enabled:!!src.online.enabled,clientId:src.online.clientId||'',device:src.online.device||''}:{});
   ['days','milestones','badges','cards','meta','tomb','shared'].forEach(k=>{if(!isPlain(s[k]))s[k]={}});
-  ['sessions','journal','customCards','plan'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});
+  ['sessions','journal','customCards','plan','arenaLog'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});
   if(!s.plan.length)s.plan=PLAN.map(p=>({...p}));
   if(s.meta.pets&&!s.shared.pets)s.shared.pets=s.meta.pets;
   const u=SyncCore.upgrade(s);u.app='shield-quest';u.schemaVersion=SCHEMA;
@@ -1335,12 +1609,12 @@ document.addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#evo').className='overlay'}});
 
 /* ---------- navigation ---------- */
-const SCREENS={today:'Today',focus:'Focus',map:'Quest Map',cards:'Flashcards',scam:'Scam Shield',journal:'Journal',progress:'Progress',settings:'Settings',more:'More'};
+const SCREENS={today:'Today',focus:'Focus',map:'Quest Map',cards:'Flashcards',arena:'Quiz Arena',scam:'Scam Shield',journal:'Journal',progress:'Progress',settings:'Settings',more:'More'};
 let screen='today';
 function go(s){if(!SCREENS[s])s='today';screen=s;if(location.hash!=='#'+s)history.replaceState(null,'','#'+s);render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 document.addEventListener('click',e=>{const n=e.target.closest('[data-go]');if(n){Snd.click();go(n.dataset.go)}});
-function navState(){$$('[data-go]').forEach(b=>{const on=b.dataset.go===screen||(screen==='journal'||screen==='scam'||screen==='progress'||screen==='settings')&&b.dataset.go==='more'&&b.classList.contains('tab');b.classList.toggle('on',on);if(b.classList.contains('nav')||b.classList.contains('tab'))b.setAttribute('aria-current',on?'page':'false')})}
+function navState(){$$('[data-go]').forEach(b=>{const on=b.dataset.go===screen||(screen==='journal'||screen==='scam'||screen==='arena'||screen==='progress'||screen==='settings')&&b.dataset.go==='more'&&b.classList.contains('tab');b.classList.toggle('on',on);if(b.classList.contains('nav')||b.classList.contains('tab'))b.setAttribute('aria-current',on?'page':'false')})}
 
 /* ---------- render ---------- */
 function render(){
@@ -1530,7 +1804,7 @@ R.cards=()=>{
   <p class="muted" style="margin-top:-6px">5-card snack rounds · ${due} due today${round.extra?' · bonus practice (nothing due)':''} · spaced repetition: cards you know come back later.</p>${body}
   <div class="card" style="margin-top:18px"><h3>Your deck</h3><div class="row small">${boxes.map((n,i)=>`<span class="pill">Box ${i+1}: ${n}</span>`).join('')}<span class="pill">New: ${allCards().filter(x=>!S.cards[x.id]).length}</span></div>
    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;min-height:40px">➕ Add your own card</summary><label for="nT">Term</label><input type="text" id="nT" placeholder="e.g. Nmap"><label for="nD">Definition</label><textarea id="nD" placeholder="Explain it in your own words"></textarea><button class="btn primary" id="nAdd" style="margin-top:10px">Add card</button></details>
-   ${S.customCards.length?`<p class="small muted">Your cards: ${S.customCards.map(c=>esc(c.term)).join(', ')}</p>`:''}</div>`};
+   ${(()=>{const own=S.customCards.filter(c=>c.src!=='arena'),qa=S.customCards.length-own.length;return (own.length?`<p class="small muted">Your cards: ${own.map(c=>esc(c.term)).join(', ')}</p>`:'')+(qa?`<p class="small muted">⚔️ ${qa} card${qa===1?'':'s'} made from missed Quiz Arena questions</p>`:'')})()}</div>`};
 A.cards=()=>{
   const flip=()=>{round.flip=true;Snd.click();const f=$('#fc');if(f)f.classList.add('flip');setTimeout(render,motionOK()?560:0)};
   const fi=$('#fcIn');if(fi){fi.onclick=()=>{if(!round.flip)flip()};fi.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!round.flip)flip()}}}
@@ -1626,6 +1900,7 @@ XP: ${S.xp} · Streak: ${st.cur} day${st.cur===1?'':'s'} 🔥 (best ${S.bestStre
 Total study: ${(totalMin()/60).toFixed(1)} h
 This week: ${w.sprints} sprint${w.sprints===1?'':'s'} (${w.min} min)
 Badges (${got.length}/${BADGES.length}): ${got.length?got.join(', '):'none yet'}
+${arenaSnapLine()}
 Latest journal: "${hl}"`;
 }
 function share(){const t=snapshot();Snd.sparkle();copyText(t,'Snapshot copied! Paste it to your coach 💬',true)}
@@ -1637,7 +1912,7 @@ function copyText(t,msg,showBox){
 
 /* ===== MORE (mobile) ===== */
 R.more=()=>`<div class="mtop"><span class="t">Shield Quest</span>${modeBadge()}<button class="iconbtn" data-rescue aria-label="Rescue">🛟</button></div><h1>More</h1><div class="tiles">
- ${[['journal','📓','Journal & Teach-back'],['scam','🕵️‍♀️','Scam Shield'],['progress','✨','Bantay & Progress'],['settings','⚙️','Settings & Backup']].map(([g,i,l])=>`<button class="tile" data-go="${g}"><span class="ic">${i}</span>${l}</button>`).join('')}
+ ${[['arena','⚔️','Quiz Arena'],['journal','📓','Journal & Teach-back'],['scam','🕵️‍♀️','Scam Shield'],['progress','✨','Bantay & Progress'],['settings','⚙️','Settings & Backup']].map(([g,i,l])=>`<button class="tile" data-go="${g}"><span class="ic">${i}</span>${l}</button>`).join('')}
  <button class="tile" data-purpose><span class="ic">💛</span>My why</button><button class="tile" data-rescue><span class="ic">🛟</span>Rescue</button></div>`;
 
 /* ===== SETTINGS ===== */
@@ -1728,6 +2003,184 @@ A.settings=()=>{
   $('#sFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importData(r.result);r.readAsText(f)};
   $('#sImp').onclick=()=>importData($('#sPaste').value);
   $('#sReset').onclick=()=>{const v=prompt((window.Sync&&Sync.on()?'Sync is ON: this erases ALL progress on this device AND on your other synced devices.':'This erases ALL progress on this device.')+' Export a backup first!\n\nType RESET to confirm:');if(v==='RESET'){const keep={settings:S.settings,online:S.online,mode:S.mode};S=Object.assign(freshState(),keep);S.epoch=Date.now();save();round=null;Cafe.stop();toast('Fresh start. Bantay is a Spark Egg again 🥚');go('today')}else if(v!==null)toast('Reset cancelled')};
+};
+
+/* ===== QUIZ ARENA: boss battles, Teach Bantay, weekly Exam (questions in quiz.js) =====
+   Results are an append-only synced log (S.arenaLog). XP goes through xpEvents like everything else,
+   capped per day so the Arena can't inflate Bantay's levels. Missed questions send a flashcard back to Box 1. */
+const AR_CAP=30;                      /* max Arena XP per day */
+const AR_SNACK=5, AR_EXAM=20, AR_EXAM_SEC=20*60, AR_DMG=25, AR_COMBO=4, AR_OUCH=12;
+let AR={view:'home'};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const qSeen=()=>{S.meta.qSeen=isPlain(S.meta.qSeen)?S.meta.qSeen:{};return S.meta.qSeen};
+function pickQs(tps,n,types){
+  const seen=qSeen();
+  const pool=QBANK.filter(q=>tps.includes(q.tp)&&(!types||types.includes(q.t)));
+  return shuf(pool).sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0)).slice(0,n);
+}
+function prep(q){qSeen()[q.id]=Date.now();
+  const i={q,pick:null,sp:{},op:[],done:false,ok:false};
+  if(q.t==='mc'||q.t==='scen')i.opts=shuf(q.o.map((t,k)=>({t,ok:k===0})));
+  if(q.t==='sort')i.items=shuf(q.items.map((x,k)=>k));
+  if(q.t==='order')i.steps=shuf(q.o.map((x,k)=>k));
+  return i;
+}
+function grade(i){const q=i.q;
+  if(q.t==='mc'||q.t==='scen')return !!i.opts[i.pick].ok;
+  if(q.t==='sort')return q.items.every((it,k)=>i.sp[k]===it[1]);
+  return i.op.every((v,k)=>v===k);
+}
+const answerText=q=>q.t==='sort'?q.items.map(it=>it[0]+' → '+q.cats[it[1]]).join('; '):q.t==='order'?q.o.join(' → '):q.o[0];
+/* missed → the related flashcard goes back to Box 1 (due today); no related card → make one from the question */
+function missCard(q){
+  let id;const c=q.c&&CARDS.find(x=>x.term===q.c);
+  if(c)id=c.id;else{id='qa-'+q.id;if(!S.customCards.some(x=>x.id===id))S.customCards.push({id,ts:Date.now(),term:q.q,def:'✅ '+answerText(q)+'. '+q.why,custom:true,src:'arena'})}
+  const old=S.cards[id]||{};S.cards[id]=Object.assign({},old,{box:1,due:todayStr(),t:Date.now()});
+  return id;
+}
+/* XP with a daily cap */
+function arenaXPToday(){const t=todayStr();return S.xpEvents.filter(e=>e.src==='arena'&&(e.date||ds(new Date(e.ts)))===t).reduce((a,e)=>a+num0(e.n),0)}
+function arenaXP(n,why){const room=Math.max(0,AR_CAP-arenaXPToday()),g=Math.min(n,room);
+  if(g>0)award(why,()=>S.xpEvents.push({id:uid('x'),ts:Date.now(),n:g,why,src:'arena',date:todayStr()}));else save();
+  if(g<n)setTimeout(()=>toast('🛡️ Daily Arena XP cap reached. Still great practice!'),g>0?2700:0);return g}
+function logArena(e){S.arenaLog.push(Object.assign({id:uid('a'),ts:Date.now(),date:todayStr()},e))}
+function arenaStats(){const L=S.arenaLog||[],ex=L.filter(e=>e.kind==='exam'),sn=L.filter(e=>e.kind==='snack'),te=L.filter(e=>e.kind==='teach');
+  const right=L.reduce((a,e)=>a+num0(e.right),0),total=L.reduce((a,e)=>a+num0(e.total),0);
+  const wins={};sn.filter(e=>e.win).forEach(e=>{wins[e.boss]=(wins[e.boss]||0)+1});
+  const wk=weekKey(todayStr());
+  return{right,total,wins,bossWins:sn.filter(e=>e.win).length,rounds:sn.length,best:ex.reduce((a,e)=>Math.max(a,num0(e.right)),0),exams:ex.length,
+    examThisWeek:ex.some(e=>weekKey(e.date||todayStr())===wk),bestCombo:L.reduce((a,e)=>Math.max(a,num0(e.combo)),0),taught:te.reduce((a,e)=>a+num0(e.explained),0),teachRounds:te.length}}
+function arenaSnapLine(){const a=arenaStats();if(!a.total)return 'Quiz Arena: not played yet';
+  return `Quiz Arena: ${a.bossWins} boss win${a.bossWins===1?'':'s'} in ${a.rounds} battle${a.rounds===1?'':'s'} · ${a.right}/${a.total} correct (${Math.round(a.right/a.total*100)}%) · best combo ${a.bestCombo}🔥 · best exam ${a.exams?a.best+'/'+AR_EXAM:'not taken'}${a.examThisWeek?' (done this week ✓)':''} · taught Bantay ${a.taught}×`}
+
+/* ---------- question view (shared by all modes) ---------- */
+function qView(i,n,of,showWhy=true){const q=i.q,tp=QTOPICS[q.tp];
+  let body='';
+  if(q.t==='scen')body+=`<div class="qscen"><span class="tag">📱 Real-life scenario</span><p>${esc(q.s)}</p></div>`;
+  body+=`<p class="qq" id="qq">${esc(q.q)}</p>`;
+  if(q.t==='mc'||q.t==='scen')body+=`<div class="qopts">${i.opts.map((o,k)=>{const cls=!i.done?'':o.ok?'good':k===i.pick?'bad':'dim';return `<button class="qbtn ${cls}" data-qa="${k}" ${i.done||i.lock===k?'disabled':''}>${i.lock===k?'<span class="pill">Bantay\'s guess</span> ':''}${esc(o.t)}${i.done&&o.ok?' ✅':''}</button>`}).join('')}</div>`;
+  if(q.t==='sort')body+=`<p class="small muted" style="margin:-4px 0 10px">Tap a box for each one.</p><div class="qsort">${i.items.map(k=>{const it=q.items[k];return `<div class="qsrow ${i.done?(i.sp[k]===it[1]?'good':'bad'):''}"><b>${esc(it[0])}</b><div class="qcats">${q.cats.map((c,ci)=>`<button class="chip ${i.sp[k]===ci?'on':''} ${i.done&&ci===it[1]?'right':''}" data-qs="${k},${ci}" ${i.done?'disabled':''}>${esc(c)}</button>`).join('')}</div>${i.done&&i.sp[k]!==it[1]?`<span class="small">→ ${esc(q.cats[it[1]])}</span>`:''}</div>`}).join('')}</div>
+    ${i.done?'':`<button class="btn primary big" data-qcheck ${Object.keys(i.sp).length===q.items.length?'':'disabled'}>Check</button>`}`;
+  if(q.t==='order')body+=`<p class="small muted" style="margin:-4px 0 10px">Tap the steps in the right order.</p><div class="qopts">${i.steps.map(k=>{const pos=i.op.indexOf(k);return `<button class="qbtn ord ${i.done?(i.op[k]===k?'good':'bad'):''} ${pos>=0?'picked':''}" data-qo="${k}" ${i.done||pos>=0?'disabled':''}><span class="num">${pos>=0?pos+1:''}</span>${esc(q.o[k])}</button>`}).join('')}</div>
+    ${i.done?`<div class="qcorrect small"><b>Right order:</b> ${q.o.map((s,k)=>`${k+1}. ${esc(s)}`).join(' · ')}</div>`:`<div class="row" style="margin-top:10px"><button class="btn ghost" data-qundo ${i.op.length?'':'disabled'}>↩ Undo</button><button class="btn primary" style="flex:1" data-qcheck ${i.op.length===q.o.length?'':'disabled'}>Check</button></div>`}`;
+  const why=i.done&&showWhy?`<div class="qwhy ${i.ok?'good':'soft'}" role="status"><b>${i.ok?'✅ Correct!':'💡 Not quite.'}</b> ${!i.ok&&(q.t==='mc'||q.t==='scen')?`Answer: <b>${esc(q.o[0])}</b>. `:''}<span>${esc(q.why)}</span>${!i.ok&&i.card?'<div class="small muted" style="margin-top:4px">🃏 Added to Flashcards Box 1 for review.</div>':''}</div>`:'';
+  return `<div class="card qcard"><div class="row between small"><span class="pill">${tp.e} ${esc(tp.n)}</span><span class="muted">Question ${n} of ${of}</span></div>${body}${why}</div>`;
+}
+function answer(i){i.done=true;i.ok=grade(i);if(!i.ok)i.card=missCard(i.q);return i.ok}
+
+/* ---------- home ---------- */
+function arenaHome(){const a=arenaStats(),xpLeft=Math.max(0,AR_CAP-arenaXPToday());
+  const exam=`<div class="card examCard ${a.examThisWeek?'':'weekly'}"><div class="row between"><h2 style="margin:0">📝 Exam Mode</h2>${a.examThisWeek?'<span class="pill">✓ Done this week</span>':'<span class="pill gold">⭐ This week\'s exam is ready</span>'}</div>
+    <p class="muted" style="margin:6px 0 12px">${AR_EXAM} questions from every topic · ${AR_EXAM_SEC/60} min clock (it pauses while you read the why) · Best: <b>${a.exams?a.best+'/'+AR_EXAM:'not taken yet'}</b></p>
+    <button class="btn ${a.examThisWeek?'violet':'primary'} big" data-arena="exam">Start exam</button></div>`;
+  return `<p class="muted" style="margin-top:-6px">Snack rounds of ${AR_SNACK} questions (about 3 minutes). One question at a time. Wrong answers are how we learn: they go back into your flashcards.</p>
+   <div class="row small" style="margin-bottom:12px"><span class="pill">🏆 ${a.bossWins} boss wins</span><span class="pill">🎯 ${a.total?Math.round(a.right/a.total*100)+'% correct':'no answers yet'}</span><span class="pill">🔥 Best combo ${a.bestCombo}</span><span class="pill">✨ ${xpLeft} Arena XP left today</span></div>
+   ${a.examThisWeek?'':exam}
+   <h2>⚔️ Boss Battles</h2><div class="bossGrid">${QBOSSES.map(b=>`<button class="bossBtn" data-boss="${b.id}" style="--bc:${b.color}"><span class="bossFace" aria-hidden="true">${b.e}<i>${b.prop}</i></span><b>${esc(b.name)}</b><span class="small muted">${b.tps.map(t=>QTOPICS[t].e+' '+esc(QTOPICS[t].n)).join(' · ')}</span>${a.wins[b.id]?`<span class="small" style="color:var(--gold)">🏆 Beaten ${a.wins[b.id]}×</span>`:''}</button>`).join('')}
+    <button class="bossBtn" data-boss="mix" style="--bc:#f7c768"><span class="bossFace" aria-hidden="true">🌀<i>🎲</i></span><b>Mystery Mob</b><span class="small muted">All topics mixed</span></button></div>
+   <div class="grid g2" style="margin-top:16px"><div class="card teachCard"><h2 style="margin:0 0 6px">🐣 Teach Bantay</h2><p class="muted" style="margin:0 0 12px">Bantay answers wrong on purpose. You correct her, and you can explain it in one line. Explanations count as teach-backs.</p><button class="btn violet big" data-arena="teach">Teach Bantay (3 questions)</button></div>
+   ${a.examThisWeek?exam:`<div class="card"><h3>📚 Topics in the Arena</h3><div class="row small">${Object.keys(QTOPICS).map(t=>`<span class="pill">${QTOPICS[t].e} ${esc(QTOPICS[t].n)}: ${QBANK.filter(q=>q.tp===t).length}</span>`).join('')}</div></div>`}</div>`;
+}
+/* ---------- boss battle ---------- */
+function startBoss(id){const b=id==='mix'?{id:'mix',name:'Mystery Mob',e:'🌀',prop:'🎲',tps:Object.keys(QTOPICS),line:'A bit of everything! Can you keep up?',color:'#f7c768'}:QBOSSES.find(x=>x.id===id);
+  AR={view:'boss',b,qs:pickQs(b.tps,AR_SNACK).map(prep),i:0,hp:100,bhp:100,combo:0,maxCombo:0,right:0,fx:''};}
+function bossView(){const r=AR,b=r.b,i=r.qs[r.i];
+  const combo=`<div class="combo" aria-label="Combo ${r.combo}"><span>🔥 Combo</span><div class="cbar">${[1,2,3,4,5].map(k=>`<i class="${k<=r.combo?'on':''}"></i>`).join('')}</div><b>${r.combo>1?'×'+r.combo:''}</b></div>`;
+  return `<div class="card fight ${r.fx}" style="--bc:${b.color}">
+    <div class="fighter boss"><div class="bossFace big" aria-hidden="true">${b.e}<i>${b.prop}</i></div><b>${esc(b.name)}</b><div class="hp"><i style="width:${r.hp}%"></i></div><span class="small muted">HP ${r.hp}/100</span>${r.fx==='fx-boss'?`<span class="dmg">−${r.lastDmg}</span>`:''}</div>
+    <div class="vs" aria-hidden="true">VS</div>
+    <div class="fighter me">${buddyHTML({cls:'sm arenaB',embers:0,mood:r.fx==='fx-me'?'sleepy':'happy'})}<b>Bantay</b><div class="hp me"><i style="width:${r.bhp}%"></i></div><span class="small muted">HP ${r.bhp}/100</span>${r.fx==='fx-me'?`<span class="dmg me">−${AR_OUCH} 💛</span>`:''}</div>
+    <p class="taunt small">“${esc(r.i===0&&!i.done?b.line:i.done?(i.ok?pick(['Ouch! Lucky guess!','Grr… you studied!','My HP!!']):pick(['Hehe, got Bantay a little!','Bantay shakes it off 💛','Close one!'])):'Next question… if you dare!')}”</p>
+    ${combo}</div>
+   ${qView(i,r.i+1,r.qs.length)}
+   ${i.done?`<button class="btn primary big" data-qnext>${r.i+1<r.qs.length&&r.hp>0?'Next question →':'See the result →'}</button>`:''}
+   <div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm ghost" data-arena="home">Leave the battle</button></div>`;
+}
+function bossAnswered(){const r=AR,i=r.qs[r.i];
+  if(i.ok){r.combo++;r.maxCombo=Math.max(r.maxCombo,r.combo);r.right++;const d=AR_DMG+AR_COMBO*Math.min(r.combo-1,3);r.lastDmg=Math.min(d,r.hp);r.hp=Math.max(0,r.hp-d);r.fx='fx-boss';Snd.tone(880,0,.12,{vol:.1});Snd.tone(1320,.08,.16,{vol:.08})}
+  else{r.combo=0;r.bhp=Math.max(40,r.bhp-AR_OUCH);r.fx='fx-me';Snd.tone(300,0,.2,{type:'triangle',vol:.06})}
+  save(true)}
+function bossFinish(){const r=AR,win=r.hp<=0,b=r.b;
+  logArena({kind:'snack',boss:b.id,right:r.right,total:r.i+1,win,combo:r.maxCombo,tp:b.tps.join(',')});
+  const xp=arenaXP(win?5:r.right>=3?2:1,win?`Beat ${b.name}`:'Arena round');
+  AR={view:'bossDone',b,win,right:r.right,total:r.i+1,xp,combo:r.maxCombo};
+  if(win){Snd.fanfare();confetti(120)}else Snd.chime();checkBadges();
+}
+function bossDoneView(){const r=AR;
+  return `<div class="card result" data-bubblehost style="text-align:center;--bc:${r.b.color}">
+   <div class="bossFace big ${r.win?'poof':''}" aria-hidden="true">${r.b.e}<i>${r.b.prop}</i></div>
+   <h2>${r.win?`💥 ${esc(r.b.name)} defeated!`:`${esc(r.b.name)} ran away… almost!`}</h2>
+   <div class="bubble center" style="margin:0 auto 10px">${r.win?pick(['We did it, partner! 🔥','Team Bantay wins! ✨','That villain didn\'t stand a chance!']):'Good practice! The missed ones are in your flashcards now. 💛'}</div>
+   ${buddyHTML({cls:'sm',embers:r.win?9:4,mood:r.win?'proud':'happy'})}
+   <p style="font-size:18px"><b>${r.right}/${r.total}</b> correct · best combo ${r.combo}🔥 · <b>+${r.xp} XP</b></p>
+   <div class="row" style="justify-content:center"><button class="btn primary" data-boss="${r.b.id}">Battle again</button><button class="btn" data-arena="home">Arena home</button></div></div>`;
+}
+/* ---------- Teach Bantay ---------- */
+function startTeach(){AR={view:'teach',qs:pickQs(Object.keys(QTOPICS),3,['mc','scen']).map(q=>{const i=prep(q);i.lock=i.opts.findIndex(o=>!o.ok&&Math.random()<.5);if(i.lock<0)i.lock=i.opts.findIndex(o=>!o.ok);return i}),i:0,right:0,explained:0,saved:false}}
+function teachView(){const r=AR,i=r.qs[r.i],wrong=i.opts[i.lock].t;
+  return `<div class="card teachTop" data-bubblehost><div class="row" style="align-items:center;flex-wrap:nowrap;gap:12px">${buddyHTML({cls:'sm arenaB',embers:0,mood:i.done?'proud':'happy'})}
+    <div class="bubble" style="flex:1">${i.done?(i.ok?'Ohhh, you\'re right! Thank you for teaching me! 🧡':'Hmm, we both missed it. Let\'s learn it together! 💛'):`I think the answer is “<b>${esc(wrong)}</b>”! Right? 🐣`}</div></div>
+    <p class="small muted" style="margin:8px 0 0">${i.done?'':'Bantay is wrong on purpose. Tap the correct answer to teach her.'}</p></div>
+   ${qView(i,r.i+1,r.qs.length)}
+   ${i.done?`<div class="card" style="margin-top:12px"><label for="tbX">Explain it to Bantay in one line <span class="muted">(optional, counts as a teach-back)</span></label><input type="text" id="tbX" maxlength="200" placeholder="e.g. The real owner is the name right before the first /" value="${r.saved?esc(r.savedText||''):''}" ${r.saved?'disabled':''}>
+     <div class="row" style="margin-top:10px">${r.saved?'<span class="pill">📓 Saved to your journal</span>':'<button class="btn violet" data-tbsave>Save my explanation · +2 XP</button>'}<button class="btn primary" style="flex:1" data-qnext>${r.i+1<r.qs.length?'Next →':'Finish'}</button></div></div>`:''}
+   <div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm ghost" data-arena="home">Back to the Arena</button></div>`;
+}
+function teachFinish(){const r=AR;logArena({kind:'teach',right:r.right,total:r.qs.length,explained:r.explained});const xp=arenaXP(3,'Taught Bantay');
+  AR={view:'teachDone',right:r.right,total:r.qs.length,explained:r.explained,xp};Snd.chime();checkBadges()}
+function teachDoneView(){const r=AR;return `<div class="card result" data-bubblehost style="text-align:center"><h2>🎓 Lesson done!</h2><div class="bubble center" style="margin:0 auto 10px">${r.right===r.total?'You\'re a great teacher! I\'ll remember it all. 🧡':'Thank you, teacher! I learned a lot. 💛'}</div>${buddyHTML({cls:'sm',embers:6,mood:'proud'})}
+  <p style="font-size:18px"><b>${r.right}/${r.total}</b> corrections · ${r.explained} explanation${r.explained===1?'':'s'} saved · <b>+${r.xp} XP</b></p><div class="row" style="justify-content:center"><button class="btn violet" data-arena="teach">Teach again</button><button class="btn" data-arena="home">Arena home</button></div></div>`}
+/* ---------- Exam ---------- */
+let arTick=null;
+function startExam(){const tps=shuf(Object.keys(QTOPICS));let qs=[];tps.forEach(t=>{qs=qs.concat(pickQs([t],3))});qs=shuf(qs.slice(0,AR_EXAM));
+  AR={view:'exam',qs:qs.map(prep),i:0,left:AR_EXAM_SEC,start:Date.now(),right:0};examClock()}
+function examClock(){clearInterval(arTick);arTick=setInterval(()=>{if(AR.view!=='exam'){clearInterval(arTick);return}if(screen!=='arena'||document.hidden)return;const i=AR.qs[AR.i];if(i&&i.done)return;
+  AR.left--;const el=$('#exT');if(el){el.textContent=fmtClock(AR.left);el.classList.toggle('low',AR.left<=120)}if(AR.left<=0){clearInterval(arTick);examFinish(true);render()}},1000)}
+const fmtClock=s=>Math.floor(Math.max(0,s)/60)+':'+pad(Math.max(0,s)%60);
+function examView(){const r=AR,i=r.qs[r.i];
+  return `<div class="card examBar"><div class="row between"><b>📝 Exam · ${r.i+1}/${r.qs.length}</b><span class="clock ${r.left<=120?'low':''}" id="exT" aria-label="Time left">${fmtClock(r.left)}</span></div><div class="bar" style="margin-top:8px"><i style="width:${r.i/r.qs.length*100}%"></i></div>${i.done?'<p class="small muted" style="margin:6px 0 0">⏸️ Clock paused while you read.</p>':''}</div>
+   ${qView(i,r.i+1,r.qs.length)}${i.done?`<button class="btn primary big" data-qnext>${r.i+1<r.qs.length?'Next →':'See my results'}</button>`:''}
+   <div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm ghost" data-examquit>End exam now</button></div>`}
+function examFinish(timeUp){clearInterval(arTick);const r=AR,done=r.qs.filter(i=>i.done);
+  const by={};r.qs.forEach(i=>{const t=i.q.tp;by[t]=by[t]||[0,0];by[t][1]++;if(i.done&&i.ok)by[t][0]++});
+  const right=done.filter(i=>i.ok).length,prevBest=arenaStats().best,firstWeek=!arenaStats().examThisWeek;
+  logArena({kind:'exam',right,total:r.qs.length,byTopic:by,sec:AR_EXAM_SEC-r.left,timeUp:!!timeUp});
+  const xp=arenaXP(2+Math.floor(right/4)+(firstWeek?3:0),firstWeek?'Weekly exam':'Exam finished');
+  AR={view:'examDone',right,total:r.qs.length,by,xp,best:Math.max(prevBest,right),newBest:right>prevBest,timeUp:!!timeUp,unanswered:r.qs.length-done.length,missed:done.filter(i=>!i.ok).map(i=>i.q)};
+  Snd.level();if(AR.newBest)confetti(100);checkBadges();
+}
+function examDoneView(){const r=AR,pct=Math.round(r.right/r.total*100);
+  return `<div class="card result"><div class="row between"><h2 style="margin:0">📊 Exam results</h2>${r.newBest?'<span class="pill gold">🏅 New best!</span>':''}</div>
+   <p style="font-size:34px;font-weight:800;margin:10px 0 0">${r.right}/${r.total} <span class="muted" style="font-size:20px">(${pct}%)</span></p>
+   <p class="muted" style="margin:4px 0 14px">Best score: <b>${r.best}/${r.total}</b> · <b>+${r.xp} XP</b>${r.timeUp?` · ⏰ Time ran out (${r.unanswered} not answered)`:r.unanswered?` · ${r.unanswered} not answered`:''}</p>
+   <h3>By topic</h3><div class="topicBars">${Object.keys(r.by).map(t=>{const [a,n]=r.by[t];return `<div class="tb"><span>${QTOPICS[t].e} ${esc(QTOPICS[t].n)}</span><div class="bar"><i style="width:${n?a/n*100:0}%"></i></div><b>${a}/${n}</b></div>`}).join('')}</div>
+   ${r.missed.length?`<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;min-height:40px">🃏 ${r.missed.length} missed: sent to Flashcards Box 1</summary>${r.missed.map(q=>`<div class="flag"><span>💡</span><span>${esc(q.q)}<br><b>${esc(answerText(q))}</b></span></div>`).join('')}</details>`:'<p>🌟 Perfect! Nothing to review.</p>'}
+   <div class="row" style="margin-top:14px"><button class="btn primary" data-arena="home">Arena home</button>${r.missed.length?'<button class="btn" data-go="cards">Review flashcards</button>':''}</div></div>`}
+
+R.arena=()=>{const v=AR.view;
+  const body=v==='boss'?bossView():v==='bossDone'?bossDoneView():v==='teach'?teachView():v==='teachDone'?teachDoneView():v==='exam'?examView():v==='examDone'?examDoneView():arenaHome();
+  const out=`<div class="mtop"><span class="t">Shield Quest</span>${modeBadge()}<button class="iconbtn" data-rescue aria-label="Rescue">🛟</button></div><h1>⚔️ Quiz Arena</h1><div class="arena">${body}</div>`;
+  AR.fx='';return out};
+A.arena=()=>{
+  const cur=()=>AR.qs&&AR.qs[AR.i];
+  const after=()=>{const i=cur();if(AR.view==='boss')bossAnswered();else if(AR.view==='teach'){if(i.ok)AR.right++;Snd.tone(i.ok?1046:300,0,.15,{vol:.08})}else if(AR.view==='exam'){if(i.ok)AR.right++;Snd.tone(i.ok?1046:300,0,.12,{vol:.06})}save(true);render();const w=$('.qwhy');if(w)w.scrollIntoView({block:'nearest',behavior:motionOK()?'smooth':'auto'})};
+  $$('[data-arena]').forEach(b=>b.onclick=()=>{const k=b.dataset.arena;clearInterval(arTick);if(k==='home')AR={view:'home'};else if(k==='teach')startTeach();else if(k==='exam')startExam();Snd.click();render();window.scrollTo(0,0)});
+  $$('[data-boss]').forEach(b=>b.onclick=()=>{startBoss(b.dataset.boss);Snd.click();render();window.scrollTo(0,0)});
+  $$('[data-qa]').forEach(b=>b.onclick=()=>{const i=cur();if(!i||i.done)return;i.pick=+b.dataset.qa;answer(i);after()});
+  $$('[data-qs]').forEach(b=>b.onclick=()=>{const i=cur();if(!i||i.done)return;const [k,c]=b.dataset.qs.split(',').map(Number);i.sp[k]=c;Snd.click();render()});
+  $$('[data-qo]').forEach(b=>b.onclick=()=>{const i=cur();if(!i||i.done)return;const k=+b.dataset.qo;if(!i.op.includes(k))i.op.push(k);Snd.click();render()});
+  $$('[data-qundo]').forEach(b=>b.onclick=()=>{const i=cur();if(i&&!i.done){i.op.pop();render()}});
+  $$('[data-qcheck]').forEach(b=>b.onclick=()=>{const i=cur();if(!i||i.done)return;answer(i);after()});
+  $$('[data-qnext]').forEach(b=>b.onclick=()=>{
+    if(AR.view==='boss'){if(AR.i+1<AR.qs.length&&AR.hp>0)AR.i++;else bossFinish()}
+    else if(AR.view==='teach'){if(AR.i+1<AR.qs.length){AR.i++;AR.saved=false;AR.savedText=''}else teachFinish()}
+    else if(AR.view==='exam'){if(AR.i+1<AR.qs.length)AR.i++;else examFinish(false)}
+    render();window.scrollTo(0,0)});
+  const ts=$('[data-tbsave]');if(ts)ts.onclick=()=>{const x=$('#tbX').value.trim();if(!x){toast('Type one line first, or tap Next to skip 💛');return}const q=cur().q;
+    S.journal.push({id:uid('j'),ts:Date.now(),date:todayStr(),type:'teach',prompt:'Taught Bantay: '+q.q.slice(0,90),topic:QTOPICS[q.tp].n,text:x,src:'arena'});AR.explained++;AR.saved=true;AR.savedText=x;
+    save();arenaXP(2,'Teach-back for Bantay');Snd.chime();checkBadges();render()};
+  const q=$('[data-examquit]');if(q)q.onclick=()=>{if(!confirm('End the exam now? Unanswered questions count as not answered.'))return;examFinish(false);render();window.scrollTo(0,0)};
+  if(AR.view==='exam')examClock();
 };
 
 /* ---------- boot ---------- */
