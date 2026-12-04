@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Shield Quest">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="Shield Quest: Ava's offline cybersecurity study buddy, with Bantay the phoenix.">
+<meta name="description" content="Shield Quest: Ava's offline study buddy, with Bantay the phoenix. College entrance exams, then a cybersecurity degree.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -149,6 +149,9 @@ label{font-weight:600;font-size:14px;color:var(--muted);display:block;margin:10p
 .ms{display:flex;gap:12px;align-items:center;padding:10px 4px;border-top:1px dashed rgba(255,255,255,.08);width:100%;text-align:left;min-height:50px}
 .ms:first-of-type{border-top:0}
 .ms.done span.t{text-decoration:line-through;color:var(--muted)}
+.ms.lock{cursor:default;opacity:.72}
+.ms.lock .check{border-style:dashed;color:var(--muted);font-size:14px}
+.ms.lock span.t{color:var(--muted)}
 /* cards */
 .flash{perspective:1200px;max-width:520px;margin:0 auto}
 .flash .inner{position:relative;min-height:260px;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
@@ -423,7 +426,7 @@ const STAGES=[
  {key:'egg',name:'Spark Egg',min:1,desc:'A warm little ember with a shield inside. Every sprint keeps it glowing.'},
  {key:'hatch',name:'Hatchling',min:3,desc:'Bantay hatched! Small, curious and very proud of you.'},
  {key:'sent',name:'Sentinel',min:6,desc:'Bantay wears a shield badge and starts keeping watch.'},
- {key:'guard',name:'Guardian',min:10,desc:'Long fiery tail and a real guardian badge. Ready for Security+.'},
+ {key:'guard',name:'Guardian',min:10,desc:'Long fiery tail and a real guardian badge. College gates are in sight.'},
  {key:'soc',name:'SOC Defender',min:15,desc:'Wings wide, headset on. Bantay protects whole networks with you.'}
 ];
 const SHIELD_START='2026-12-18', SHIELD_END='2027-01-01', STUDY_START='2026-12-03';
@@ -476,17 +479,42 @@ const PLAN=[
  ['2027-01-31',T_SUN,'Sunday planning: TESDA month ahead!','You made it through Mission 0. Plan your February.','']
 ].map((p,i)=>({id:'p'+(i+1),date:p[0],time:p[1],title:p[2],detail:p[3],tag:p[4],done:false}));
 
+/* College-entrance Quest Map. A third slot of true means locked: shown, not checkable, no XP.
+   Old milestone ids are intentionally absent here. Completions for those ids stay in
+   localStorage and still count in stateXP, so swapping this list cannot lower XP. */
 const PHASES=[
- {id:'m0',name:'Mission 0 · Warm-up',when:'Dec 2026 – Jan 2027',icon:'🥚',ms:[
-  ['setup','Set up TryHackMe + study space'],['gem','Build your Gemini Cyber Coach Gem'],['presec','Finish TryHackMe Pre Security'],['bandit','OverTheWire Bandit levels 0–10'],['post','First LinkedIn post'],['net','Finish Network Fundamentals'],['pt','First Packet Tracer network'],['tesdadocs','TESDA requirements ready']]},
- {id:'tesda',name:'TESDA CSS NC II',when:'From Feb 2027',icon:'🛠️',ms:[
-  ['tesda_enrolled','Enrolled in CSS NC II'],['t_pc','PC assembly & disassembly'],['t_os','OS installation & configuration'],['t_net','Network cabling & setup'],['t_srv','Basic server setup'],['t_ncii','Pass the NC II assessment']]},
- {id:'sec',name:'CompTIA Security+',when:'After NC II',icon:'🛡️',ms:[
-  ['s_messer','Finish Professor Messer Security+ course'],['s_notes','NotebookLM notes for all 5 domains'],['s_prac','Practice exams ≥ 85%'],['s_sched','Schedule the exam'],['s_pass','Pass CompTIA Security+']]},
- {id:'soc',name:'SOC Job Hunt (PH)',when:'Next',icon:'🎧',ms:[
-  ['j_siem','Home SIEM lab (Splunk free)'],['j_blue','TryHackMe SOC Level 1 path'],['j_port','5 portfolio write-ups'],['j_cv','Resume + LinkedIn ready'],['j_apply','Apply to 10 PH SOC roles'],['j_hired','Land your SOC Analyst role 🎉']]}
+ {id:'m0',name:'Mission 0 · Base Camp',when:'Dec 2026 – Jan 2027',icon:'🏕️',ms:[
+  ['bc_email','Send eligibility emails to UP, Ateneo, DLSU, Mapúa (by 10 Dec)'],
+  ['bc_corner','Set up 8–11 AM study corner + error-log notebook'],
+  ['bc_mock','Take baseline timed mock and record your score'],
+  ['bc_gem','Build your Gemini \'Entrance Exam Coach\' Gem'],
+  ['bc_streak','Hit a 10-day study streak'],
+  ['bc_schools','Pick top 3 schools + course choices']]},
+ {id:'m1',name:'Mission 1 · Skill Forge',when:'Feb – Apr 2027',icon:'🔨',ms:[
+  ['sf_math','Math foundations boss'],
+  ['sf_words','Words boss (20 reading passages + grammar drills)'],
+  ['sf_logic','Logic boss (100 abstract reasoning items)'],
+  ['sf_sci','Science boss (one full review of bio, chem, physics)'],
+  ['sf_mock2','Mock #2 beats your baseline']]},
+ {id:'m2',name:'Mission 2 · Gate Trials',when:'May – Aug 2027',icon:'🚪',ms:[
+  ['gt_docs','Submit applications and documents'],
+  ['gt_mocks','Full mock every 2 weeks under real timing'],
+  ['gt_errors','Fix your top 10 repeat mistakes from the error log'],
+  ['gt_streak','Hit a 30-day streak']]},
+ {id:'m3',name:'Mission 3 · Exam Season',when:'Aug 2027 – Jan 2028',icon:'📝',ms:[
+  ['ex_kit','Exam-day kit ready'],
+  ['ex_tests','Take each school\'s entrance test'],
+  ['ex_decide','Results + enrollment decision']]},
+ {id:'lair',name:'Bonus Realm · Bantay\'s Cyber Lair',when:'Optional',icon:'🔥',ms:[
+  ['cy_digest','Read the Sunday threat digest'],
+  ['cy_friday','15-min TryHackMe on Fridays'],
+  ['cy_tesda','TESDA CSS NC II',true],
+  ['cy_sec','CompTIA Security+',true]]}
 ];
-const TAG_TO_MS={setup:'setup',gem:'gem',presec:'presec',bandit10:'bandit',post:'post',netfund:'net',pt:'pt',tesdadocs:'tesdadocs'};
+/* Daily-plan tags no longer auto-check the map. The old tags pointed at retired
+   milestone ids; checking one would hide +25 XP on a box she can no longer see. */
+const TAG_TO_MS={};
+const msLocked=id=>PHASES.some(ph=>ph.ms.some(row=>row[0]===id&&row[2]));
 
 const BADGES=[
  ['first_sprint','🔥','First Sprint','Finish your first focus sprint'],
@@ -496,7 +524,7 @@ const BADGES=[
  ['sprints25','🏃‍♀️','Sprint Runner','25 sprints done'],
  ['hours10','⏳','10 Hours','10 hours of study'],
  ['hours50','💪','50 Hours Strong','50 hours of study'],
- ['gem','💎','Gem Builder','Built your Cyber Coach Gem'],
+ ['gem','💎','Gem Builder','Built your Entrance Exam Coach Gem'],
  ['bandit','🏴‍☠️','Bandit Breaker','Bandit levels 0–10'],
  ['linux','🐧','Linux Whisperer','Linux Fundamentals 1 & 2'],
  ['post','📣','First Post','First LinkedIn post'],
@@ -609,19 +637,20 @@ const PROMPTS=[
  'How could this knowledge help my family or my barangay?',
  'What would future SOC-analyst me thank me for today?',
  'What drained my energy, and what gave it back?',
- 'A question I want to ask my Cyber Coach Gem next:'
+ 'A question I want to ask my Entrance Exam Coach Gem next:'
 ];
 const RESCUE=[
  ['5 min','Do one 5-card flashcard round','cards'],
  ['5 min','Play one Scam Shield message','scam'],
- ['10 min','Watch one Professor Messer video (any)',''],
+ ['10 min','Do 10 math items and log every miss',''],
  ['10 min','Listen to a NotebookLM Audio Overview while walking',''],
- ['15 min','Solve just ONE OverTheWire Bandit level',''],
- ['10 min','Re-read yesterday\'s TryHackMe task and answer 1 question',''],
+ ['10 min','Read one short passage and write the main idea',''],
+ ['15 min','Do 10 logic items (abstract reasoning)',''],
+ ['10 min','Review one science miss: bio, chem, or physics',''],
  ['5 min','Write 3 sentences to Lola about anything you learned','teach'],
- ['5 min','Ask your Gemini Cyber Coach: "Quiz me with 3 easy questions"',''],
+ ['5 min','Ask your Gemini Entrance Exam Coach: "Quiz me with 3 easy questions"',''],
  ['5 min','Open your purpose card and read it out loud','purpose'],
- ['15 min','Low-energy sprint: just open TryHackMe and read','focus15'],
+ ['15 min','Low-energy sprint: reread 5 lines in your error log','focus15'],
  ['10 min','Tidy your study notes in Google Drive',''],
  ['5 min','Add 2 new words you saw this week to flashcards','cards'],
  ['10 min','Type 5 Linux commands from memory: ls, cd, pwd, cat, grep',''],
@@ -676,26 +705,26 @@ sent:[
 "MFA codes are like house keys. Never give them to 'bank staff' on the phone."
 ],
 guard:[
-"TESDA CSS NC II is a real step. Every PC you assemble is proof you can.","Security+ is a big mountain, and you're already on the trail. 🏔️",
-"Imagine the day you pass Security+. I'll set off the biggest sparkle ever.","You're building skills that protect whole families. That's huge.",
-"NC II hands-on practice counts as study. Log it! Every cable matters.","Professor Messer one video at a time. That's how mountains move.",
-"Practice exam under 85%? That's just data telling us what to review.","Your career change is brave. Brave people still need snacks and naps.",
-"Guardian mode: I'm cheering for TESDA Ava, Security+ Ava, and tired Ava too.","Domain by domain. Security+ isn't one test, it's five small quests.",
-"One day a company will trust you with their network. You'll be ready.","Every flashcard is a brick in your Security+ castle. 🏰",
+"UPCAT, ACET, DCAT, MPASS: one road, four gates. Today's page is enough.","College entrance is a big mountain, and you're already on the trail. 🏔️",
+"Imagine the day you open your college results. I'll set off the biggest sparkle ever.","You're building skills that protect whole families. That's huge.",
+"A timed mock counts as study. Log it, then write the misses in your error log.","One topic at a time: Math, Words, Logic, Science. That's how mountains move.",
+"Mock score lower than last time? That's just data telling us what to review.","Your path to a cyber degree is brave. Brave people still need snacks and naps.",
+"Guardian mode: I'm cheering for exam Ava, college Ava, and tired Ava too.","Subject by subject. The entrance exam is Math, Science, Words and Logic.",
+"One day a company will trust you with their network. You'll be ready.","Every corrected mistake is a brick in your college gate. 🏰",
 "Feeling behind? You're exactly where your steps put you. Keep stepping.","Write your exam date somewhere you see it. Then breathe. We've got this.",
 "Your INFJ heart wants meaning: you're learning to protect people. That IS meaning.","The PH needs more cyber defenders. One of them is going to be you.",
-"Remember why: your purpose is bigger than any hard day.","TESDA certificate + Security+ = a strong combo for SOC roles in Manila and remote.",
-"You turned 'I can't' into 'I'm learning'. That's guardian energy.","Big goal, small step: open Messer, watch one video, done.",
+"Remember why: your purpose is bigger than any hard day.","A cybersecurity degree starts at the college gate. The SOC can wait its turn.",
+"You turned 'I can't' into 'I'm learning'. That's guardian energy.","Big goal, small step: ten math items, log the misses, done.",
 "Exam nerves are normal. Your practice is real. Trust it.","Lola would brag about you to the whole barangay. 💛","You don't have to feel ready to keep going. You just keep going.",
 "Performance-based questions? Labs are your secret weapon. You've done tons!","Look how far we flew from that little Spark Egg. 🔥",
-"Network+ concepts helping with Security+? That's knowledge stacking up!","On low days, guardians defend the streak with just 15 minutes.",
-"I'm proud of the steady you, not just the fast you.","Your notes in NotebookLM are your treasure map. Review one domain today?",
+"Yesterday's math helping today's science? That's knowledge stacking up!","On low days, guardians defend the streak with just 15 minutes.",
+"I'm proud of the steady you, not just the fast you.","Your error-log notebook is your treasure map. Review five misses today?",
 "Each milestone on the Quest Map is a promise you kept to yourself.","Your future SOC team is lucky. They just don't know it yet. 😉",
-"TESDA skills are hands-on gold. Hardware knowledge makes better defenders.","Practice saying: 'I'm studying for Security+.' Say it proud!",
-"Guardian tip: schedule the exam when practice tests hit 85% twice.","Your family is safer because you know what smishing is. That's already a win.",
+"Science review is a full pass of bio, chem and physics. One subject, then the next.","Practice saying: 'I'm preparing for college entrance exams.' Say it proud!",
+"Guardian tip: a full mock every two weeks, under real timing. Then fix the top misses.","Your family is safer because you know what smishing is. That's already a win.",
 "You've built a habit. Habits are superpowers in slow motion.","Some days we fly, some days we perch. Both are part of the journey.",
 "When imposter feelings come, look at your badge wall. Evidence!","You're not starting over. You're starting with experience.",
-"Security+ lets employers see what you already know you can do.","Every SOC analyst once studied at a kitchen table with tea. Just like you. ☕",
+"A mock score is a snapshot, not your worth. The next mock is the one that counts.","Every SOC analyst once studied at a kitchen table with tea. Just like you. ☕",
 "I'll guard your focus. You guard your rest.","Guardian promise: no guilt here. Only next steps.","The Quest Map is long, but look at the checkmarks behind us!"
 ],
 soc:[
@@ -784,8 +813,8 @@ const ACCESSORIES=[
  {id:'satchel',name:'Wisdom Satchel',e:'👜',slot:'side',how:'Save 5 journal reflections or teach-backs',ok:()=>S.journal.filter(j=>j.type!=='letter').length>=5},
  {id:'charm',name:'Starlight Charm',e:'⭐',slot:'chest',how:'Spot 10 scams correctly in Scam Shield',ok:()=>(S.scam&&S.scam.correct||0)>=10},
  {id:'crown',name:'Ember Crown',e:'👑',slot:'hat',how:'Reach a 14-day best streak',ok:()=>S.bestStreak>=14},
- {id:'cap',name:'Scholar Cap',e:'🎓',slot:'hat',how:'Pass the TESDA NC II assessment',ok:()=>msDone('t_ncii')},
- {id:'headset',name:'Focus Headset',e:'🎧',slot:'ears',how:'Finish TryHackMe SOC Level 1 (or pass Security+)',ok:()=>msDone('j_blue')||msDone('s_pass')}
+ {id:'cap',name:'Scholar Cap',e:'🎓',slot:'hat',how:'Pass the TESDA NC II assessment (after entrance exams)',ok:()=>msDone('t_ncii')},
+ {id:'headset',name:'Focus Headset',e:'🎧',slot:'ears',how:'Finish TryHackMe SOC Level 1 or pass Security+ (after entrance exams)',ok:()=>msDone('j_blue')||msDone('s_pass')}
 ];
 
 /* ===== Quiz Arena question bank =====
@@ -793,8 +822,8 @@ const ACCESSORIES=[
    For M/C the FIRST option is the correct one (options are shuffled on screen). For O the steps are written in the correct order.
    c = the related starter flashcard (term in CARDS); without one, a missed question creates its own card. */
 const QTOPICS={
- cia:{n:'CIA & core security',e:'🔺'},net:{n:'Networking basics',e:'🌐'},hw:{n:'A+ / TESDA CSS hardware',e:'🖥️'},
- sec:{n:'Security+ foundations',e:'🛡️'},ph:{n:'PH scams (Cat & Mouse)',e:'🇵🇭'},term:{n:'Terminal commands',e:'⌨️'},java:{n:'Java & OOP',e:'☕'}};
+ cia:{n:'CIA & core security',e:'🔺'},net:{n:'Networking basics',e:'🌐'},hw:{n:'Hardware basics',e:'🖥️'},
+ sec:{n:'Security foundations',e:'🛡️'},ph:{n:'PH scams (Cat & Mouse)',e:'🇵🇭'},term:{n:'Terminal commands',e:'⌨️'},java:{n:'Java & OOP',e:'☕'}};
 const QBANK=(()=>{const L=[];
 const M=(tp,q,o,why,c)=>L.push({t:'mc',tp,q,o,why,c});
 const C=(tp,s,q,o,why,c)=>L.push({t:'scen',tp,s,q,o,why,c});
@@ -846,7 +875,7 @@ M('net','HTTPS keeps web traffic private using…',['TLS encryption','Hashing on
 M('net','What does a VPN do?',['Creates an encrypted tunnel for your traffic','Makes you completely anonymous and unhackable','Speeds up every website','Replaces antivirus'],'A VPN encrypts traffic across an untrusted network. It is not magic invisibility.','VPN');
 M('net','What does a firewall do?',['Allows or blocks traffic based on rules','Stores backups','Gives out IP addresses','Cools the server room'],'Firewall = rule-based gatekeeper for network traffic.','Firewall');
 M('net','What is the "default gateway"?',['The router address your PC uses to reach other networks','The DNS server\'s name','Your MAC address','The fastest website'],'Traffic for outside your local network goes to the default gateway (usually the router).');
-/* ---------- A+ / TESDA CSS hardware ---------- */
+/* ---------- Hardware basics ---------- */
 M('hw','Which part holds the data the CPU is working on and loses it when the power goes off?',['RAM','SSD','Hard disk drive','ROM chip'],'RAM is fast, temporary (volatile) memory.');
 M('hw','Which one is NON-volatile storage (keeps data with no power)?',['SSD','RAM','CPU cache','Registers'],'SSDs and hard drives keep data when switched off.');
 M('hw','Before opening a PC case, you should first…',['Shut down, unplug, and ground yourself with an ESD strap','Spray water to cool it','Remove the CPU','Keep it running to watch the fans'],'Unplugging prevents shocks; the ESD strap protects parts from static.');
@@ -869,7 +898,7 @@ M('hw','Which file system is used for a modern Windows system drive?',['NTFS','F
 O('hw','Order the CompTIA troubleshooting steps.',['Identify the problem','Establish a theory of probable cause','Test the theory','Make a plan and fix it','Verify it works','Document what you did'],'Identify, theorize, test, fix, verify, document.');
 S('hw','Input, output or storage?',['Input','Output','Storage'],[['Keyboard',0],['Printer',1],['SSD',2]],'Input goes in, output comes out, storage keeps it.');
 C('hw','Brownouts keep switching off the computers at your barangay\'s internet café.','What device helps the most?',['A UPS (battery backup)','A bigger monitor','A faster mouse','More RAM'],'A UPS keeps PCs running for a few minutes so you can save and shut down safely.');
-/* ---------- Security+ foundations ---------- */
+/* ---------- Security foundations ---------- */
 M('sec','Malware that pretends to be a useful app is a…',['Trojan','Worm','Rootkit','Adware'],'Like the Trojan horse: it looks like a gift.','Trojan');
 M('sec','Malware that copies itself across a network with no one clicking anything is a…',['Worm','Trojan','Keylogger','Phishing email'],'Worms spread by themselves.','Worm');
 M('sec','The best way to recover from ransomware without paying is…',['Restore from offline, tested backups','Pay quickly for a discount','Turn the monitor off','Rename the files'],'Backups kept offline can\'t be encrypted by the attacker.','Ransomware');
@@ -1006,7 +1035,10 @@ function stable(v){if(Array.isArray(v))return '['+v.map(stable).join(',')+']';if
 function hash(v){const s=stable(v);let h1=0x811c9dc5,h2=0;for(let i=0;i<s.length;i++){h1^=s.charCodeAt(i);h1=Math.imul(h1,16777619)>>>0;h2=(h2*31+s.charCodeAt(i))>>>0}return h1.toString(16)+h2.toString(16)+':'+s.length}
 const dstr=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
-/* XP that comes from state (toggles) so two devices can never double-count it */
+/* XP that comes from state (toggles) so two devices can never double-count it.
+   Every completed milestone counts, including ids that left the Quest Map.
+   That is what keeps total XP (and Bantay's stage) from dropping when the map changes.
+   Do not filter this list down to the milestones currently drawn on the map. */
 function stateXP(s){
   const plan=(s.plan||[]).filter(p=>p&&p.done).length*15;
   const ms=Object.values(s.milestones||{}).filter(m=>m===true||typeof m==='number'||(m&&m.on)).length*25;
@@ -1026,6 +1058,13 @@ function upgrade(s){
   s.profile.nameT=num(s.profile.nameT);s.profile.purposeT=num(s.profile.purposeT);
   if(!isObj(s.milestones))s.milestones={};
   for(const k of Object.keys(s.milestones)){const m=s.milestones[k];if(!isObj(m))s.milestones[k]={on:!!m,t:typeof m==='number'?m:0}}
+  /* College-entrance map: these ids are no longer drawn. Keep the flags.
+     stateXP still adds +25 for each one that is on. Deleting them would lower XP
+     and could drop Bantay a stage. Do not convert them into xpEvents either:
+     an older copy of the app would then count the flag and the event. */
+  ['setup','gem','presec','bandit','post','net','pt','tesdadocs','tesda_enrolled','t_pc','t_os','t_net','t_srv','t_ncii','s_messer','s_notes','s_prac','s_sched','s_pass','j_siem','j_blue','j_port','j_cv','j_apply','j_hired'].forEach(id=>{
+    const m=s.milestones[id];if(m&&!isObj(m))s.milestones[id]={on:!!m,t:typeof m==='number'?m:0};
+  });
   if(!Array.isArray(s.plan))s.plan=[];
   s.plan.forEach(p=>{p.u=num(p.u)});
   if(!Array.isArray(s.sessions))s.sessions=[];
@@ -1396,7 +1435,7 @@ function letterText(stage){
   const body={
    1:`Peep! I hatched today, and the first thing I saw was you. 🐣\n\nYou kept my egg warm with ${hrs} hours of study and ${S.sessions.length} sessions. Every tiny sprint was a heartbeat for me.${why}\n\nI'm small, but I'm yours. Let's keep being curious together.`,
    2:`I'm a Sentinel now, with a real shield badge! 🛡️\n\nI've watched you learn things that sounded scary at first: ports, phishing, Linux. You didn't quit when it was hard. That's what guardians are made of.${why}\n\nI'll keep watch while you study. You keep being kind to yourself.`,
-   3:`Look at my long fiery tail! I'm a Guardian. 🔥\n\nYou are closer to TESDA and Security+ than you were ever before. ${S.bestStreak?`Your best streak is ${S.bestStreak} days. `:''}On the hard days you still showed up, even for 15 minutes. That matters more than you know.${why}\n\nI'm cheering for every big goal, and every rest day too.`,
+   3:`Look at my long fiery tail! I'm a Guardian. 🔥\n\nYou are closer to the college gates than you were ever before. ${S.bestStreak?`Your best streak is ${S.bestStreak} days. `:''}On the hard days you still showed up, even for 15 minutes. That matters more than you know.${why}\n\nI'm cheering for every big goal, and every rest day too.`,
    4:`Wings wide, headset on. I'm a SOC Defender. 🎧\n\nFrom a little Spark Egg to this. You did that, sprint by sprint, page by page, ${hrs} hours of courage. One day soon you'll protect real networks and real people, the way you protected me.${why}\n\nThank you for growing with me. I'll always be your teammate.`};
   return `Dear ${n},\n\n${body[stage]||body[1]}\n\nLove,\nBantay 🧡`;
 }
@@ -1465,8 +1504,23 @@ function migrate(o){
   if(!s.plan.length)s.plan=PLAN.map(p=>({...p}));
   if(s.meta.pets&&!s.shared.pets)s.shared.pets=s.meta.pets;
   const u=SyncCore.upgrade(s);u.app='shield-quest';u.schemaVersion=SCHEMA;
-  return u;
+  return holdProgress(u);
 }
+/* Last-resort guard. The map update does not remove XP, so this does not fire
+   on a normal load. If a future change did lower XP during migrate, top it back
+   up with one stable event. Never lowers an existing top-up. */
+function holdProgress(s){
+  const before=numXP(s.xp);
+  SyncCore.derive(s);
+  if(s.xp<before){
+    const id='kept-roadmap-xp',gap=before-s.xp;
+    const ev=(s.xpEvents||[]).find(e=>e&&e.id===id);
+    if(ev){if(ev.n<gap)ev.n=gap}else s.xpEvents.push({id,ts:0,n:gap,why:'Kept so the Quest Map update did not lower your XP'});
+    SyncCore.derive(s);
+  }
+  return s;
+}
+function numXP(x){return typeof x==='number'&&isFinite(x)?x:0}
 const isPlain=o=>o&&typeof o==='object'&&!Array.isArray(o);
 function load(){try{S=migrate(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=freshState()}}
 function save(quiet){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ Could not save. Storage may be full or blocked.')}if(!quiet&&window.Sync)Sync.changed()}
@@ -1524,7 +1578,7 @@ function checkBadges(){
   const st=streakInfo(),sprints=S.sessions.filter(s=>s.kind==='sprint').length,hrs=totalMin()/60;
   const seen=CARDS.filter(c=>S.cards[c.id]&&S.cards[c.id].seen).length;
   const rules={first_sprint:sprints>=1,streak3:st.cur>=3,streak7:st.cur>=7,streak30:st.cur>=30,sprints25:sprints>=25,hours10:hrs>=10,hours50:hrs>=50,
-    gem:planTagDone('gem')||msOn('gem'),bandit:planTagDone('bandit10')||msOn('bandit'),linux:planTagDone('linux1')&&planTagDone('linux2'),
+    gem:planTagDone('gem')||msOn('gem')||msOn('bc_gem'),bandit:planTagDone('bandit10')||msOn('bandit'),linux:planTagDone('linux1')&&planTagDone('linux2'),
     post:planTagDone('post')||msOn('post'),teach:S.journal.some(j=>j.type==='teach'),scam:S.scam.correct>=10,cards:seen>=CARDS.length,
     rescue:!!S.shared.rescueWin,backup:!!S.lastBackupAt,tesda:msOn('tesda_enrolled'),secplus:msOn('s_pass')};
   let got=[];
@@ -1781,11 +1835,14 @@ A.focus=()=>{
 /* ===== QUEST MAP ===== */
 R.map=()=>{
   let nowSet=false;
-  return `<div class="mtop"><span class="t">Shield Quest</span>${modeBadge()}<button class="iconbtn" data-rescue aria-label="Rescue">🛟</button></div><h1>🗺️ Quest Map</h1><p class="muted" style="margin-top:-6px">Your road from Mission 0 to SOC Defender. Each milestone is worth +25 XP.</p>
-  <div class="mapPath">${PHASES.map(ph=>{const done=ph.ms.filter(([id])=>msOn(id)).length,all=ph.ms.length,full=done===all;let now=false;if(!full&&!nowSet){now=nowSet=true}
-   return `<section class="region card ${full?'done':''} ${now?'now':''}"><div class="node" aria-hidden="true">${full?'✓':ph.icon}</div><div class="row between"><div><h2 style="margin:0">${esc(ph.name)}</h2><span class="muted small">${esc(ph.when)}${now?' · <b style="color:var(--gold)">You are here</b>':''}</span></div><span class="pill">${done}/${all}</span></div><div class="bar" style="margin:10px 0 6px"><i style="width:${done/all*100}%"></i></div>
-   ${ph.ms.map(([id,name])=>`<button class="ms ${msOn(id)?'done':''}" data-ms="${id}" aria-pressed="${msOn(id)}"><span class="check ${msOn(id)?'on':''}">${msOn(id)?'✓':''}</span><span class="t">${esc(name)}</span></button>`).join('')}</section>`}).join('')}</div>`};
-A.map=()=>$$('[data-ms]').forEach(b=>b.onclick=()=>{const id=b.dataset.ms;if(msOn(id)){if(!confirm('Un-check this milestone? (−25 XP)'))return;award('',()=>{S.milestones[id]={on:false,t:Date.now()}})}else{Snd.level();confetti(140);award('Milestone reached',()=>{S.milestones[id]={on:true,t:Date.now()}})}checkBadges();render()});
+  const row=(id,name,locked)=>locked
+    ?`<button class="ms lock" type="button" disabled aria-disabled="true"><span class="check" aria-hidden="true">🔒</span><span class="t">${esc(name)} <span class="muted small">· Locked until after exams</span></span></button>`
+    :`<button class="ms ${msOn(id)?'done':''}" type="button" data-ms="${id}" aria-pressed="${msOn(id)}"><span class="check ${msOn(id)?'on':''}">${msOn(id)?'✓':''}</span><span class="t">${esc(name)}</span></button>`;
+  return `<div class="mtop"><span class="t">Shield Quest</span>${modeBadge()}<button class="iconbtn" data-rescue aria-label="Rescue">🛟</button></div><h1>🗺️ Quest Map</h1><p class="muted" style="margin-top:-6px">Your road from Base Camp to College Gate, then SOC Defender. Each milestone is worth +25 XP.</p>
+  <div class="mapPath">${PHASES.map(ph=>{const open=ph.ms.filter(m=>!m[2]);const done=open.filter(([id])=>msOn(id)).length,all=open.length,full=all>0&&done===all;let now=false;if(!full&&!nowSet){now=nowSet=true}
+   return `<section class="region card ${full?'done':''} ${now?'now':''}"><div class="node" aria-hidden="true">${full?'✓':ph.icon}</div><div class="row between"><div><h2 style="margin:0">${esc(ph.name)}</h2><span class="muted small">${esc(ph.when)}${now?' · <b style="color:var(--gold)">You are here</b>':''}</span></div><span class="pill">${done}/${all}</span></div><div class="bar" style="margin:10px 0 6px"><i style="width:${all?done/all*100:0}%"></i></div>
+   ${ph.ms.map(([id,name,locked])=>row(id,name,!!locked)).join('')}</section>`}).join('')}</div>`};
+A.map=()=>$$('[data-ms]').forEach(b=>b.onclick=()=>{const id=b.dataset.ms;if(msLocked(id))return;if(msOn(id)){if(!confirm('Un-check this milestone? (−25 XP)'))return;award('',()=>{S.milestones[id]={on:false,t:Date.now()}})}else{Snd.level();confetti(140);award('Milestone reached',()=>{S.milestones[id]={on:true,t:Date.now()}})}checkBadges();render()});
 
 /* ===== FLASHCARDS (Leitner spaced repetition) ===== */
 const BOX_DAYS=[0,1,2,4,8,16];
@@ -1887,7 +1944,7 @@ R.progress=()=>{
   <div style="margin-top:16px">${accCard()}</div>
   <div style="margin-top:16px">${stagesStrip()}</div>
   <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Streak calendar (5 weeks)</h3><div class="heat" style="margin:10px 0">${cells.join('')}</div><p class="small muted">🟧 studied (15+ min) · 🟪 striped = shielded holiday · 🟩 rest token. Mon → Sun.</p></div>
-   <div class="card"><h3>Log study time</h3><p class="small muted">TESDA class, a lab done away from the app, a video on the jeep: it all counts.</p><div class="row">${[15,30,60,120].map(m=>`<button class="btn sm" data-log="${m}">+${m<60?m+' min':m/60+' h'}</button>`).join('')}</div></div></div>
+   <div class="card"><h3>Log study time</h3><p class="small muted">A mock, a review block, a video on the jeep: it all counts.</p><div class="row">${[15,30,60,120].map(m=>`<button class="btn sm" data-log="${m}">+${m<60?m+' min':m/60+' h'}</button>`).join('')}</div></div></div>
   <div class="card" style="margin-top:16px"><h3>Badges</h3><div class="badges">${BADGES.map(([id,e,n,d])=>`<div class="badge ${S.badges[id]?'got':'lock'}" title="${esc(d)}"><span class="e">${e}</span>${esc(n)}<div class="muted" style="font-weight:400;font-size:11px">${esc(d)}</div></div>`).join('')}</div></div>`};
 A.progress=()=>{$('#share').onclick=share;$$('[data-log]').forEach(b=>b.onclick=()=>{const m=+b.dataset.log;logMinutes(m,'manual','Logged manually');addXP(Math.round(m*.4),`${m} min logged`);checkBadges();render()})};
 function snapshot(){
