@@ -148,6 +148,7 @@ label{font-weight:600;font-size:14px;color:var(--muted);display:block;margin:10p
 @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,138,43,.08),0 0 26px rgba(255,138,43,.9)}}
 .ms{display:flex;gap:12px;align-items:center;padding:10px 4px;border-top:1px dashed rgba(255,255,255,.08);width:100%;text-align:left;min-height:50px}
 .ms:first-of-type{border-top:0}
+.ms .t{flex:1;min-width:0;line-height:1.35}
 .ms.done span.t{text-decoration:line-through;color:var(--muted)}
 /* cards */
 .flash{perspective:1200px;max-width:520px;margin:0 auto}
@@ -423,21 +424,23 @@ const STAGES=[
  {key:'egg',name:'Spark Egg',min:1,desc:'A warm little ember with a shield inside. Every sprint keeps it glowing.'},
  {key:'hatch',name:'Hatchling',min:3,desc:'Bantay hatched! Small, curious and very proud of you.'},
  {key:'sent',name:'Sentinel',min:6,desc:'Bantay wears a shield badge and starts keeping watch.'},
- {key:'guard',name:'Guardian',min:10,desc:'Long fiery tail and a real guardian badge. Ready for Security+.'},
+ {key:'guard',name:'Guardian',min:10,desc:'Long fiery tail and a real guardian badge. Google cert first, then Security+.'},
  {key:'soc',name:'SOC Defender',min:15,desc:'Wings wide, headset on. Bantay protects whole networks with you.'}
 ];
 const SHIELD_START='2026-12-18', SHIELD_END='2027-01-01', STUDY_START='2026-12-03';
 const T_WD='8–10 AM', T_SAT='9 AM–1 PM', T_SUN='7–8 PM';
+/* Morning stays entrance-exam review. The Google cert is the afternoon block, then a short exam recap. */
+const WEEKDAY_RHYTHM='8–10 AM entrance-exam review · 1–2 PM Google Cybersecurity on Coursera · 2:15–3 PM exam recap';
 const PLAN=[
  ['2026-12-03',T_WD,'Mission 0 · Setup day','Create your TryHackMe account, make a "Cybersecurity Journey" folder in Google Drive, write your "Why I\'m doing this" card in Shield Quest, then start TryHackMe Pre Security (first room).','setup'],
  ['2026-12-04',T_WD,'TryHackMe: Intro to Offensive Security','Finish the room. Add 3 new words to your flashcards.',''],
  ['2026-12-05',T_SAT,'Lab: build your Gemini "Cyber Coach" Gem','Create a Gem that explains things simply, quizzes you after each topic and asks "who could this protect?". Start a NotebookLM notebook for your notes.','gem'],
  ['2026-12-06',T_SUN,'Sunday planning: week 1 review','Sunday check-in, one journal entry, peek at week 2. 15 minutes counts.',''],
- ['2026-12-07',T_WD,'TryHackMe: Intro to Defensive Security','Finish the room. 10:30 AM: call TESDA / training centers about the February intake.',''],
+ ['2026-12-07',T_WD,'TryHackMe: Intro to Defensive Security','Finish the room. Morning stays entrance-exam review. The Google Cybersecurity Certificate starts Dec 11 in the 1–2 PM block.',''],
  ['2026-12-08',T_WD,'TryHackMe: Windows Fundamentals 1','Desktop, file system, users and settings. Teach-back one idea to Lola.','win1'],
  ['2026-12-09',T_WD,'TryHackMe: Linux Fundamentals 1','First terminal commands: ls, cd, cat, pwd, find, grep.','linux1'],
  ['2026-12-10',T_WD,'Video day: Professor Messer + NotebookLM audio','Watch 2–3 Security+ intro videos, drop your notes into NotebookLM and listen to an Audio Overview on a walk.',''],
- ['2026-12-11',T_WD,'Review + flashcards','Finish any Linux Fundamentals 1 leftovers, then 2 flashcard rounds and 1 Scam Shield round.',''],
+ ['2026-12-11','1–2 PM','Start Google Cybersecurity via DICT','Enroll free via DICT Sector J and start Course 1 on Coursera. Morning stays 8–10 AM entrance-exam review; exam recap is 2:15–3 PM. Then Linux leftovers, 2 flashcard rounds, and 1 Scam Shield round if there is time.','g_enroll'],
  ['2026-12-12',T_SAT,'Lab: OverTheWire Bandit levels 0–5','SSH in and capture the first flags. Write each password in your private notes, not online.','bandit5'],
  ['2026-12-13',T_SUN,'Sunday planning: week 2 review','Check-in, journal, plan week 3.',''],
  ['2026-12-14',T_WD,'TryHackMe: Linux Fundamentals 2 (part 1)','SSH, flags and switches, file permissions.',''],
@@ -467,26 +470,35 @@ const PLAN=[
  ['2027-01-22',T_WD,'Scam Shield round + reflection','Play a full Scam Shield round and journal: who could this protect?',''],
  ['2027-01-23',T_SAT,'Lab: VirtualBox + Ubuntu VM','Install VirtualBox and your first Linux VM.',''],
  ['2027-01-24',T_SUN,'Sunday planning','Check-in, journal, plan the week.',''],
- ['2027-01-25',T_WD,'TESDA prep: requirements checklist','PSA birth certificate, valid IDs, photos, diploma/TOR. Confirm your training center and schedule.','tesdadocs'],
- ['2027-01-26',T_WD,'CSS NC II preview: PC parts & assembly','Watch PC assembly videos; name every part.',''],
- ['2027-01-27',T_WD,'CSS NC II preview: OS installation basics','Practice installing an OS in VirtualBox.',''],
+ ['2027-01-25','1–2 PM','Google cert afternoon block','Continue the next Coursera lesson (DICT Sector J). Morning stays 8–10 AM entrance-exam review; recap is 2:15–3 PM.',''],
+ ['2027-01-26','1–2 PM','Google cert: one practice activity','Finish one hands-on activity in the 1–2 PM block. Morning stays entrance-exam review.',''],
+ ['2027-01-27','1–2 PM','Google cert: teach-back one idea','Explain today’s lesson in 3 sentences (Journal → Teach-back). Morning stays entrance-exam review.',''],
  ['2027-01-28',T_WD,'Cisco Networking Basics: finish module','Finish and screenshot your progress.',''],
  ['2027-01-29',T_WD,'Month wrap-up: Gemini quiz + LinkedIn post #2','Quiz yourself, then post what you learned in January.',''],
  ['2027-01-30',T_SAT,'Lab: Packet Tracer home-network mini project','Router, Wi-Fi, 3 devices, DHCP.',''],
- ['2027-01-31',T_SUN,'Sunday planning: TESDA month ahead!','You made it through Mission 0. Plan your February.','']
+ ['2027-01-31',T_SUN,'Sunday planning: Google cert ahead','You made it through Mission 0. February keeps the same weekday rhythm: exam review at 8–10 AM, the Google Cybersecurity Certificate at 1–2 PM, exam recap at 2:15–3 PM.','']
 ].map((p,i)=>({id:'p'+(i+1),date:p[0],time:p[1],title:p[2],detail:p[3],tag:p[4],done:false}));
 
 const PHASES=[
  {id:'m0',name:'Mission 0 · Warm-up',when:'Dec 2026 – Jan 2027',icon:'🥚',ms:[
-  ['setup','Set up TryHackMe + study space'],['gem','Build your Gemini Cyber Coach Gem'],['presec','Finish TryHackMe Pre Security'],['bandit','OverTheWire Bandit levels 0–10'],['post','First LinkedIn post'],['net','Finish Network Fundamentals'],['pt','First Packet Tracer network'],['tesdadocs','TESDA requirements ready']]},
- {id:'tesda',name:'TESDA CSS NC II',when:'From Feb 2027',icon:'🛠️',ms:[
-  ['tesda_enrolled','Enrolled in CSS NC II'],['t_pc','PC assembly & disassembly'],['t_os','OS installation & configuration'],['t_net','Network cabling & setup'],['t_srv','Basic server setup'],['t_ncii','Pass the NC II assessment']]},
- {id:'sec',name:'CompTIA Security+',when:'After NC II',icon:'🛡️',ms:[
+  ['setup','Set up TryHackMe + study space'],['gem','Build your Gemini Cyber Coach Gem'],['presec','Finish TryHackMe Pre Security'],['bandit','OverTheWire Bandit levels 0–10'],['post','First LinkedIn post'],['net','Finish Network Fundamentals'],['pt','First Packet Tracer network'],['g_enroll','Start Google Cybersecurity via DICT']]},
+ {id:'gcert',name:'Google Cybersecurity Certificate',when:'Enrolled Dec 2026 · 1–2 PM · Aug–Sep 2027',icon:'🎓',ms:[
+  ['g_c1','Course 1 · Foundations of Cybersecurity'],
+  ['g_c2','Course 2 · Play It Safe: Manage Risks'],
+  ['g_c3','Course 3 · Connect and Protect'],
+  ['g_c4','Course 4 · Linux and SQL'],
+  ['g_c5','Course 5 · Assets, Threats, Vulnerabilities'],
+  ['g_c6','Course 6 · Detection and Response'],
+  ['g_c7','Course 7 · Automate with Python'],
+  ['g_c8','Course 8 · Prepare for Cyber Jobs'],
+  ['g_c9','Course 9 · Job Search with AI'],
+  ['g_cert','Claim certificate + Security+ discount']]},
+ {id:'sec',name:'CompTIA Security+',when:'After Google Cybersecurity Certificate',icon:'🛡️',ms:[
   ['s_messer','Finish Professor Messer Security+ course'],['s_notes','NotebookLM notes for all 5 domains'],['s_prac','Practice exams ≥ 85%'],['s_sched','Schedule the exam'],['s_pass','Pass CompTIA Security+']]},
  {id:'soc',name:'SOC Job Hunt (PH)',when:'Next',icon:'🎧',ms:[
   ['j_siem','Home SIEM lab (Splunk free)'],['j_blue','TryHackMe SOC Level 1 path'],['j_port','5 portfolio write-ups'],['j_cv','Resume + LinkedIn ready'],['j_apply','Apply to 10 PH SOC roles'],['j_hired','Land your SOC Analyst role 🎉']]}
 ];
-const TAG_TO_MS={setup:'setup',gem:'gem',presec:'presec',bandit10:'bandit',post:'post',netfund:'net',pt:'pt',tesdadocs:'tesdadocs'};
+const TAG_TO_MS={setup:'setup',gem:'gem',presec:'presec',bandit10:'bandit',post:'post',netfund:'net',pt:'pt',g_enroll:'g_enroll'};
 
 const BADGES=[
  ['first_sprint','🔥','First Sprint','Finish your first focus sprint'],
@@ -504,7 +516,7 @@ const BADGES=[
  ['scam','🕵️‍♀️','Scam Spotter','10 correct Scam Shield calls'],
  ['cards','🃏','Card Collector','Review every starter flashcard'],
  ['rescue','🛟','Comeback Kid','Used Rescue and still studied'],
- ['tesda','🛠️','TESDA Trailblazer','Enrolled in CSS NC II'],
+ ['gcert','🎓','Google Cert Started','Enrolled via DICT Sector J'],
  ['secplus','🛡️','Security+ Certified','Passed Security+'],
  ['backup','💾','Backup Keeper','Export your first backup']
 ];
@@ -676,22 +688,22 @@ sent:[
 "MFA codes are like house keys. Never give them to 'bank staff' on the phone."
 ],
 guard:[
-"TESDA CSS NC II is a real step. Every PC you assemble is proof you can.","Security+ is a big mountain, and you're already on the trail. 🏔️",
+"The Google Cybersecurity Certificate is a real step. One course at a time.","Security+ is a big mountain, and you're already on the trail. 🏔️",
 "Imagine the day you pass Security+. I'll set off the biggest sparkle ever.","You're building skills that protect whole families. That's huge.",
-"NC II hands-on practice counts as study. Log it! Every cable matters.","Professor Messer one video at a time. That's how mountains move.",
+"Coursera labs count as study. Log the 1–2 PM block. Every lesson matters.","Professor Messer one video at a time. That's how mountains move.",
 "Practice exam under 85%? That's just data telling us what to review.","Your career change is brave. Brave people still need snacks and naps.",
-"Guardian mode: I'm cheering for TESDA Ava, Security+ Ava, and tired Ava too.","Domain by domain. Security+ isn't one test, it's five small quests.",
+"Guardian mode: I'm cheering for exam-review Ava, Google-cert Ava, and tired Ava too.","Domain by domain. Security+ isn't one test, it's five small quests.",
 "One day a company will trust you with their network. You'll be ready.","Every flashcard is a brick in your Security+ castle. 🏰",
 "Feeling behind? You're exactly where your steps put you. Keep stepping.","Write your exam date somewhere you see it. Then breathe. We've got this.",
 "Your INFJ heart wants meaning: you're learning to protect people. That IS meaning.","The PH needs more cyber defenders. One of them is going to be you.",
-"Remember why: your purpose is bigger than any hard day.","TESDA certificate + Security+ = a strong combo for SOC roles in Manila and remote.",
+"Remember why: your purpose is bigger than any hard day.","Google Cybersecurity Certificate, then Security+ = a strong combo for SOC roles in Manila and remote.",
 "You turned 'I can't' into 'I'm learning'. That's guardian energy.","Big goal, small step: open Messer, watch one video, done.",
 "Exam nerves are normal. Your practice is real. Trust it.","Lola would brag about you to the whole barangay. 💛","You don't have to feel ready to keep going. You just keep going.",
 "Performance-based questions? Labs are your secret weapon. You've done tons!","Look how far we flew from that little Spark Egg. 🔥",
 "Network+ concepts helping with Security+? That's knowledge stacking up!","On low days, guardians defend the streak with just 15 minutes.",
 "I'm proud of the steady you, not just the fast you.","Your notes in NotebookLM are your treasure map. Review one domain today?",
 "Each milestone on the Quest Map is a promise you kept to yourself.","Your future SOC team is lucky. They just don't know it yet. 😉",
-"TESDA skills are hands-on gold. Hardware knowledge makes better defenders.","Practice saying: 'I'm studying for Security+.' Say it proud!",
+"Google cert labs are hands-on gold. Linux, SQL, and Python make better defenders.","Practice saying: 'I'm studying for Security+.' Say it proud!",
 "Guardian tip: schedule the exam when practice tests hit 85% twice.","Your family is safer because you know what smishing is. That's already a win.",
 "You've built a habit. Habits are superpowers in slow motion.","Some days we fly, some days we perch. Both are part of the journey.",
 "When imposter feelings come, look at your badge wall. Evidence!","You're not starting over. You're starting with experience.",
@@ -784,7 +796,7 @@ const ACCESSORIES=[
  {id:'satchel',name:'Wisdom Satchel',e:'👜',slot:'side',how:'Save 5 journal reflections or teach-backs',ok:()=>S.journal.filter(j=>j.type!=='letter').length>=5},
  {id:'charm',name:'Starlight Charm',e:'⭐',slot:'chest',how:'Spot 10 scams correctly in Scam Shield',ok:()=>(S.scam&&S.scam.correct||0)>=10},
  {id:'crown',name:'Ember Crown',e:'👑',slot:'hat',how:'Reach a 14-day best streak',ok:()=>S.bestStreak>=14},
- {id:'cap',name:'Scholar Cap',e:'🎓',slot:'hat',how:'Pass the TESDA NC II assessment',ok:()=>msDone('t_ncii')},
+ {id:'cap',name:'Scholar Cap',e:'🎓',slot:'hat',how:'Claim the Google Cybersecurity Certificate',ok:()=>msDone('g_cert')||msDone('t_ncii')},
  {id:'headset',name:'Focus Headset',e:'🎧',slot:'ears',how:'Finish TryHackMe SOC Level 1 (or pass Security+)',ok:()=>msDone('j_blue')||msDone('s_pass')}
 ];
 
@@ -793,7 +805,7 @@ const ACCESSORIES=[
    For M/C the FIRST option is the correct one (options are shuffled on screen). For O the steps are written in the correct order.
    c = the related starter flashcard (term in CARDS); without one, a missed question creates its own card. */
 const QTOPICS={
- cia:{n:'CIA & core security',e:'🔺'},net:{n:'Networking basics',e:'🌐'},hw:{n:'A+ / TESDA CSS hardware',e:'🖥️'},
+ cia:{n:'CIA & core security',e:'🔺'},net:{n:'Networking basics',e:'🌐'},hw:{n:'PC hardware basics',e:'🖥️'},
  sec:{n:'Security+ foundations',e:'🛡️'},ph:{n:'PH scams (Cat & Mouse)',e:'🇵🇭'},term:{n:'Terminal commands',e:'⌨️'},java:{n:'Java & OOP',e:'☕'}};
 const QBANK=(()=>{const L=[];
 const M=(tp,q,o,why,c)=>L.push({t:'mc',tp,q,o,why,c});
@@ -846,7 +858,7 @@ M('net','HTTPS keeps web traffic private using…',['TLS encryption','Hashing on
 M('net','What does a VPN do?',['Creates an encrypted tunnel for your traffic','Makes you completely anonymous and unhackable','Speeds up every website','Replaces antivirus'],'A VPN encrypts traffic across an untrusted network. It is not magic invisibility.','VPN');
 M('net','What does a firewall do?',['Allows or blocks traffic based on rules','Stores backups','Gives out IP addresses','Cools the server room'],'Firewall = rule-based gatekeeper for network traffic.','Firewall');
 M('net','What is the "default gateway"?',['The router address your PC uses to reach other networks','The DNS server\'s name','Your MAC address','The fastest website'],'Traffic for outside your local network goes to the default gateway (usually the router).');
-/* ---------- A+ / TESDA CSS hardware ---------- */
+/* ---------- PC hardware basics ---------- */
 M('hw','Which part holds the data the CPU is working on and loses it when the power goes off?',['RAM','SSD','Hard disk drive','ROM chip'],'RAM is fast, temporary (volatile) memory.');
 M('hw','Which one is NON-volatile storage (keeps data with no power)?',['SSD','RAM','CPU cache','Registers'],'SSDs and hard drives keep data when switched off.');
 M('hw','Before opening a PC case, you should first…',['Shut down, unplug, and ground yourself with an ESD strap','Spray water to cool it','Remove the CPU','Keep it running to watch the fans'],'Unplugging prevents shocks; the ESD strap protects parts from static.');
@@ -1194,7 +1206,7 @@ function applyMerged(merged){
   // merge again with current local state, in case something changed while we were talking to Drive
   const local=SyncCore.extract(S);const m=SyncCore.merge(local,merged);
   const changedHere=SyncCore.hash(SyncCore.merge(local,local))!==SyncCore.hash(m);
-  S=SyncCore.apply(S,m);save(true);
+  S=SyncCore.apply(S,m);carryBadges(S);S.plan=reconcilePlan(S.plan,S.tomb);save(true);
   if(changedHere){celebrate(true);const a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&!$('#modal').classList.contains('show'))render()}
   return SyncCore.hash(m)!==SyncCore.hash(merged);
 }
@@ -1396,7 +1408,7 @@ function letterText(stage){
   const body={
    1:`Peep! I hatched today, and the first thing I saw was you. 🐣\n\nYou kept my egg warm with ${hrs} hours of study and ${S.sessions.length} sessions. Every tiny sprint was a heartbeat for me.${why}\n\nI'm small, but I'm yours. Let's keep being curious together.`,
    2:`I'm a Sentinel now, with a real shield badge! 🛡️\n\nI've watched you learn things that sounded scary at first: ports, phishing, Linux. You didn't quit when it was hard. That's what guardians are made of.${why}\n\nI'll keep watch while you study. You keep being kind to yourself.`,
-   3:`Look at my long fiery tail! I'm a Guardian. 🔥\n\nYou are closer to TESDA and Security+ than you were ever before. ${S.bestStreak?`Your best streak is ${S.bestStreak} days. `:''}On the hard days you still showed up, even for 15 minutes. That matters more than you know.${why}\n\nI'm cheering for every big goal, and every rest day too.`,
+   3:`Look at my long fiery tail! I'm a Guardian. 🔥\n\nYou are closer to the Google Cybersecurity Certificate and Security+ than you were ever before. ${S.bestStreak?`Your best streak is ${S.bestStreak} days. `:''}On the hard days you still showed up, even for 15 minutes. That matters more than you know.${why}\n\nI'm cheering for every big goal, and every rest day too.`,
    4:`Wings wide, headset on. I'm a SOC Defender. 🎧\n\nFrom a little Spark Egg to this. You did that, sprint by sprint, page by page, ${hrs} hours of courage. One day soon you'll protect real networks and real people, the way you protected me.${why}\n\nThank you for growing with me. I'll always be your teammate.`};
   return `Dear ${n},\n\n${body[stage]||body[1]}\n\nLove,\nBantay 🧡`;
 }
@@ -1465,8 +1477,30 @@ function migrate(o){
   if(!s.plan.length)s.plan=PLAN.map(p=>({...p}));
   if(s.meta.pets&&!s.shared.pets)s.shared.pets=s.meta.pets;
   const u=SyncCore.upgrade(s);u.app='shield-quest';u.schemaVersion=SCHEMA;
+  carryBadges(u);
+  u.plan=reconcilePlan(u.plan,u.tomb);
   return u;
 }
+/* Built-in missions keep their ids. Untouched ones (u is 0) pick up new wording.
+   Edited missions, custom missions, done flags, and deleted missions stay as saved. */
+function reconcilePlan(saved,tomb){
+  const gone=tomb||{};
+  const byId=new Map();
+  (saved||[]).forEach(p=>{if(p&&p.id&&!byId.has(p.id))byId.set(p.id,p)});
+  const seen=new Set();
+  const out=[];
+  PLAN.forEach(def=>{
+    seen.add(def.id);
+    if(gone[def.id])return;
+    const old=byId.get(def.id);
+    if(!old){out.push({...def});return}
+    if(old.custom||(typeof old.u==='number'&&old.u>0)){out.push(old);return}
+    out.push({...def,done:!!old.done,u:typeof old.u==='number'?old.u:0});
+  });
+  (saved||[]).forEach(p=>{if(p&&p.id&&!seen.has(p.id))out.push(p)});
+  return out;
+}
+function carryBadges(s){if(s&&s.badges&&s.badges.tesda&&!s.badges.gcert)s.badges.gcert=s.badges.tesda;return s}
 const isPlain=o=>o&&typeof o==='object'&&!Array.isArray(o);
 function load(){try{S=migrate(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=freshState()}}
 function save(quiet){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ Could not save. Storage may be full or blocked.')}if(!quiet&&window.Sync)Sync.changed()}
@@ -1526,7 +1560,7 @@ function checkBadges(){
   const rules={first_sprint:sprints>=1,streak3:st.cur>=3,streak7:st.cur>=7,streak30:st.cur>=30,sprints25:sprints>=25,hours10:hrs>=10,hours50:hrs>=50,
     gem:planTagDone('gem')||msOn('gem'),bandit:planTagDone('bandit10')||msOn('bandit'),linux:planTagDone('linux1')&&planTagDone('linux2'),
     post:planTagDone('post')||msOn('post'),teach:S.journal.some(j=>j.type==='teach'),scam:S.scam.correct>=10,cards:seen>=CARDS.length,
-    rescue:!!S.shared.rescueWin,backup:!!S.lastBackupAt,tesda:msOn('tesda_enrolled'),secplus:msOn('s_pass')};
+    rescue:!!S.shared.rescueWin,backup:!!S.lastBackupAt,gcert:msOn('g_enroll'),secplus:msOn('s_pass')};
   let got=[];
   BADGES.forEach(([id,e,name])=>{if(rules[id]&&!S.badges[id]){S.badges[id]=Date.now();got.push([e,name])}});
   if(got.length){save();got.forEach(([e,n],i)=>setTimeout(()=>{toast(`${e} Badge unlocked: ${n}!`);Snd.sparkle();confetti(90)},900+i*1600))}
@@ -1641,6 +1675,7 @@ R.today=()=>{
   const wk=weekKey(t),week=S.plan.filter(p=>weekKey(p.date)===wk).sort((a,b)=>a.date<b.date?-1:1);
   const upcoming=week.length?week:S.plan.filter(p=>p.date>=t).sort((a,b)=>a.date<b.date?-1:1).slice(0,5);
   return `<div class="mtop"><span class="t">Shield Quest</span>${modeBadge()}<div class="row"><button class="iconbtn" data-rescue aria-label="Rescue">🛟</button><button class="iconbtn" data-go="settings" aria-label="Settings">⚙️</button></div></div>
+  <p class="small muted" style="margin:-2px 0 12px">Morning priority first. Weekdays: ${esc(WEEKDAY_RHYTHM)}.</p>
   <div class="grid g2 todayGrid">
    <div class="card mission">
      <div class="row between" style="align-items:flex-start;flex-wrap:nowrap;gap:14px"><div style="flex:1;min-width:0">${mission}</div>
@@ -1684,7 +1719,7 @@ function toggleDone(id){
 }
 function fullPlan(){
   const t=todayStr();const rows=[...S.plan].sort((a,b)=>a.date<b.date?-1:1);
-  modal(`<div class="row between"><h2>Full plan</h2><button class="btn sm" data-close>Close</button></div><p class="muted small">Dec 2026 → Jan 2027 warm-up. 🛡️ ${fmtDate(SHIELD_START)}–${fmtDate(SHIELD_END)} is your shielded holiday.</p>
+  modal(`<div class="row between"><h2>Full plan</h2><button class="btn sm" data-close>Close</button></div><p class="muted small">Dec 2026 → Jan 2027 warm-up. Weekdays: ${esc(WEEKDAY_RHYTHM)}. 🛡️ ${fmtDate(SHIELD_START)}–${fmtDate(SHIELD_END)} is your shielded holiday.</p>
   ${rows.map(p=>`<div class="task ${p.date===t?'today':''}"><button class="check ${p.done?'on':''}" data-done="${p.id}" aria-label="Toggle ${esc(p.title)}">${p.done?'✓':''}</button><div style="flex:1"><div class="d">${fmtDate(p.date)} · ${esc(p.time)}</div><div style="font-weight:700">${esc(p.title)}</div><div class="d">${esc(p.detail)}</div></div><button class="btn sm ghost" data-edit="${p.id}">✏️</button></div>`).join('')}`);
 }
 function editPurpose(){
@@ -1781,7 +1816,7 @@ A.focus=()=>{
 /* ===== QUEST MAP ===== */
 R.map=()=>{
   let nowSet=false;
-  return `<div class="mtop"><span class="t">Shield Quest</span>${modeBadge()}<button class="iconbtn" data-rescue aria-label="Rescue">🛟</button></div><h1>🗺️ Quest Map</h1><p class="muted" style="margin-top:-6px">Your road from Mission 0 to SOC Defender. Each milestone is worth +25 XP.</p>
+  return `<div class="mtop"><span class="t">Shield Quest</span>${modeBadge()}<button class="iconbtn" data-rescue aria-label="Rescue">🛟</button></div><h1>🗺️ Quest Map</h1><p class="muted" style="margin-top:-6px">Your road from Mission 0 to SOC Defender. Each milestone is worth +25 XP.</p><p class="small" style="margin:-4px 0 14px;line-height:1.45"><b style="color:var(--gold)">Morning priority stays entrance-exam review.</b> Weekdays: ${esc(WEEKDAY_RHYTHM)}. First certification: Google Cybersecurity Professional Certificate, 9 courses, about 170 hours, enrolled Dec 2026, free via <a href="https://www.coursera.org/organizations/dict-sector-j/professional-certificates/google-cybersecurity" target="_blank" rel="noopener" style="color:var(--gold)">DICT Sector J on Coursera</a>. Target finish Aug–Sep 2027. CompTIA Security+ comes after.</p>
   <div class="mapPath">${PHASES.map(ph=>{const done=ph.ms.filter(([id])=>msOn(id)).length,all=ph.ms.length,full=done===all;let now=false;if(!full&&!nowSet){now=nowSet=true}
    return `<section class="region card ${full?'done':''} ${now?'now':''}"><div class="node" aria-hidden="true">${full?'✓':ph.icon}</div><div class="row between"><div><h2 style="margin:0">${esc(ph.name)}</h2><span class="muted small">${esc(ph.when)}${now?' · <b style="color:var(--gold)">You are here</b>':''}</span></div><span class="pill">${done}/${all}</span></div><div class="bar" style="margin:10px 0 6px"><i style="width:${done/all*100}%"></i></div>
    ${ph.ms.map(([id,name])=>`<button class="ms ${msOn(id)?'done':''}" data-ms="${id}" aria-pressed="${msOn(id)}"><span class="check ${msOn(id)?'on':''}">${msOn(id)?'✓':''}</span><span class="t">${esc(name)}</span></button>`).join('')}</section>`}).join('')}</div>`};
@@ -1887,7 +1922,7 @@ R.progress=()=>{
   <div style="margin-top:16px">${accCard()}</div>
   <div style="margin-top:16px">${stagesStrip()}</div>
   <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Streak calendar (5 weeks)</h3><div class="heat" style="margin:10px 0">${cells.join('')}</div><p class="small muted">🟧 studied (15+ min) · 🟪 striped = shielded holiday · 🟩 rest token. Mon → Sun.</p></div>
-   <div class="card"><h3>Log study time</h3><p class="small muted">TESDA class, a lab done away from the app, a video on the jeep: it all counts.</p><div class="row">${[15,30,60,120].map(m=>`<button class="btn sm" data-log="${m}">+${m<60?m+' min':m/60+' h'}</button>`).join('')}</div></div></div>
+   <div class="card"><h3>Log study time</h3><p class="small muted">Entrance-exam review, a Coursera lesson, a lab away from the app, a video on the jeep: it all counts.</p><div class="row">${[15,30,60,120].map(m=>`<button class="btn sm" data-log="${m}">+${m<60?m+' min':m/60+' h'}</button>`).join('')}</div></div></div>
   <div class="card" style="margin-top:16px"><h3>Badges</h3><div class="badges">${BADGES.map(([id,e,n,d])=>`<div class="badge ${S.badges[id]?'got':'lock'}" title="${esc(d)}"><span class="e">${e}</span>${esc(n)}<div class="muted" style="font-weight:400;font-size:11px">${esc(d)}</div></div>`).join('')}</div></div>`};
 A.progress=()=>{$('#share').onclick=share;$$('[data-log]').forEach(b=>b.onclick=()=>{const m=+b.dataset.log;logMinutes(m,'manual','Logged manually');addXP(Math.round(m*.4),`${m} min logged`);checkBadges();render()})};
 function snapshot(){
